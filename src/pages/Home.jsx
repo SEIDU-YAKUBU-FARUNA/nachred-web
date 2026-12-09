@@ -2,34 +2,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
-// High-resolution Hydroelectric Dam & Water Flow hero photographs (1920x1080 / 16:9)
+// 1. HERO IMAGES
 const HERO_IMAGES = [
-  {
-    src: 'https://images.pexels.com/photos/27623570/pexels-photo-27623570.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    label: 'Hydroelectric Dam & Water Reservoir',
-  },
-  {
-    src: 'https://images.pexels.com/photos/35516917/pexels-photo-35516917.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    label: 'Hydroelectric Dam Spillway & River Discharge',
-  },
-  {
-    src: 'https://images.pexels.com/photos/29000120/pexels-photo-29000120.jpeg?auto=compress&cs=tinysrgb&w=1920',
-    label: 'Flowing Hydroelectric Dam Infrastructure',
-  },
+  { src: '/images/hero-1.jpg', label: 'Hydropower Image 1' },
+  { src: '/images/hero-2.jpg', label: 'Hydropower Image 2' },
+  { src: '/images/hero-3.jpg', label: 'Hydropower Image 3' },
+  { src: '/images/hero-4.jpg', label: 'Hydropower Image 4' },
+  { src: '/images/hero-5.jpg', label: 'Hydropower Image 5' },
 ];
 
-// Dedicated hydropower & small-hydro plant images for Recent Contribution & Events
-const ACTIVITY_IMAGES = [
-  'https://images.pexels.com/photos/29000311/pexels-photo-29000311.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  'https://images.pexels.com/photos/19882802/pexels-photo-19882802.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  'https://images.pexels.com/photos/31670393/pexels-photo-31670393.jpeg?auto=compress&cs=tinysrgb&w=1200',
-];
-
-const FACILITY_IMAGE =
-  'https://images.pexels.com/photos/29000311/pexels-photo-29000311.jpeg?auto=compress&cs=tinysrgb&w=1400';
-
-const CONTACT_BANNER_IMAGE =
-  'https://images.pexels.com/photos/35516917/pexels-photo-35516917.jpeg?auto=compress&cs=tinysrgb&w=1400';
+// 2. OTHER SECTION IMAGES
+const WELCOME_IMAGE = '/images/welcome.jpg';
+const BACKGROUND_IMAGE = '/images/background.jpg';
+const CONTACT_BANNER_IMAGE = '/images/contact-banner.jpg';
+const ACTIVITY_IMAGES = ['/images/hero-1.jpg', '/images/hero-2.jpg', '/images/hero-3.jpg']; 
 
 function useReveal(options = {}) {
   const ref = useRef(null);
@@ -74,7 +60,6 @@ export default function Home({ setTab, news }) {
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [scrollY, setScrollY] = useState(0);
 
-  // Smoothly transition across 3 hero photographs every 5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentHeroImage((prev) => (prev + 1) % HERO_IMAGES.length);
@@ -82,7 +67,6 @@ export default function Home({ setTab, news }) {
     return () => clearInterval(timer);
   }, []);
 
-  // Subtle parallax depth on scroll
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -112,56 +96,37 @@ export default function Home({ setTab, news }) {
 
   const displayNews = news && news.length > 0 ? news : activities;
 
+  // 3. EXECUTIVE TEAM DATA
   const executiveTeam = [
     {
       id: 'director',
-      initials: 'OA',
-      name: 'Prof. Omodele Abiodun A. Eletta',
-      title: 'Director, NACHRED',
-      role: 'Director, NACHRED\nUniversity of Ilorin • Energy Commission of Nigeria',
-      sizeClass: 'w-full max-w-md md:scale-105 z-10',
+      name: 'DR. KINGSLEY TOCHUKWU UDEH SAN',
+      title: 'MINISTER OF INNOVATION, SCIENCE AND TECHNOLOGY',
+      subtitle: 'FEDERAL REPUBLIC OF NIGERIA',
+      image: '/images/team-1.jpg',
+      sizeClass: 'w-full max-w-lg md:scale-105 z-10',
+      titleClass: 'bg-[#0052A3] text-white',
+      nameClass: 'bg-[#0066CC] text-white',
     },
     {
       id: 'ag-director',
-      initials: 'OO',
-      name: 'Dr. Oluwatoyin Olugbemi',
-      title: 'Ag. Director',
-      role: 'Ag. Director\nNational Centre for Hydropower Research & Development',
+      name: 'DR. MUSTAPHA ABDULLAHI',
+      title: 'DIRECTOR GENERAL / CHIEF EXECUTIVE OFFICER',
+      subtitle: 'ENERGY COMMISSION OF NIGERIA',
+      image: '/images/team-2.jpg',
       sizeClass: 'w-full max-w-sm',
+      titleClass: 'bg-[#0052A3] text-white',
+      nameClass: 'bg-[#0066CC] text-white',
     },
   ];
 
   const partners = [
-    {
-      name: 'ECN',
-      subtitle: 'Energy Commission of Nigeria',
-      badge: 'ECN',
-    },
-    {
-      name: 'UNILORIN',
-      subtitle: 'University of Ilorin, Ilorin',
-      badge: 'UI',
-    },
-    {
-      name: 'NCAM',
-      subtitle: 'Agric Mechanization Centre',
-      badge: 'NCAM',
-    },
-    {
-      name: 'N-HYPPADEC',
-      subtitle: 'Hydro Power Areas Dev. Comm.',
-      badge: 'HYP',
-    },
-    {
-      name: 'NHPA',
-      subtitle: 'Nigeria Hydropower Assoc.',
-      badge: 'NHPA',
-    },
-    {
-      name: 'UNIDO',
-      subtitle: 'UN Industrial Dev. Org.',
-      badge: 'UNIDO',
-    },
+    { name: 'ECN', subtitle: 'Energy Commission of Nigeria', badge: 'ECN' },
+    { name: 'UNILORIN', subtitle: 'University of Ilorin, Ilorin', badge: 'UI' },
+    { name: 'NCAM', subtitle: 'Agric Mechanization Centre', badge: 'NCAM' },
+    { name: 'N-HYPPADEC', subtitle: 'Hydro Power Areas Dev. Comm.', badge: 'HYP' },
+    { name: 'NHPA', subtitle: 'Nigeria Hydropower Assoc.', badge: 'NHPA' },
+    { name: 'UNIDO', subtitle: 'UN Industrial Dev. Org.', badge: 'UNIDO' },
   ];
 
   const metrics = [
@@ -203,25 +168,25 @@ export default function Home({ setTab, news }) {
 
   if (selectedActivity) {
     return (
-      <div className="bg-slate-50 min-h-screen w-full max-w-full text-slate-800 font-sans selection:bg-sky-500 selection:text-white py-16 px-4 overflow-x-clip">
+      <div className="bg-slate-50 min-h-screen w-full max-w-full text-slate-800 font-sans selection:bg-[#0066CC] selection:text-white py-16 px-4 overflow-x-clip">
         <div className="max-w-4xl mx-auto animate-[fadeInUp_0.5s_ease-out]">
           <button
             type="button"
             onClick={() => setSelectedActivity(null)}
-            className="mb-8 text-xs font-bold text-sky-600 uppercase tracking-wider flex items-center gap-2 hover:text-sky-800 transition cursor-pointer hover:-translate-x-1 duration-300"
+            className="mb-8 text-xs font-bold text-[#0066CC] uppercase tracking-wider flex items-center gap-2 hover:text-[#0052A3] transition cursor-pointer hover:-translate-x-1 duration-300"
           >
             ← Back to Home
           </button>
 
-          <div className="bg-white rounded-3xl p-8 md:p-12 border border-slate-100 shadow-xl">
-            <span className="text-xs font-bold text-sky-600 uppercase tracking-wider block mb-2">
+          <div className="bg-white rounded-3xl p-8 md:p-12 border border-blue-100/80 shadow-xl">
+            <span className="text-xs font-bold text-[#0066CC] uppercase tracking-wider block mb-2">
               {selectedActivity.date} • {selectedActivity.location || 'University of Ilorin'}
             </span>
             <h1 className="text-3xl font-black text-slate-900 mb-6">
               {selectedActivity.title}
             </h1>
 
-            <div className="w-full h-80 md:h-96 rounded-2xl overflow-hidden mb-8 shadow-inner relative bg-slate-900 group">
+            <div className="w-full h-80 md:h-96 rounded-2xl overflow-hidden mb-8 shadow-inner relative bg-[#06182c] group">
               <img
                 src={selectedActivity.matchedImage}
                 alt={selectedActivity.title}
@@ -239,7 +204,7 @@ export default function Home({ setTab, news }) {
             <Link
               to="/library/contributions"
               onClick={() => handleNavigate('contributions')}
-              className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0284c7] hover:text-[#0369a1]"
+              className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0066CC] hover:text-[#0052A3]"
             >
               <span>View All Contributions</span>
               <span>→</span>
@@ -251,7 +216,7 @@ export default function Home({ setTab, news }) {
   }
 
   return (
-    <div className="bg-slate-50 min-h-screen w-full max-w-full text-slate-800 font-sans selection:bg-sky-500 selection:text-white overflow-x-clip">
+    <div className="bg-slate-50 min-h-screen w-full max-w-full text-slate-800 font-sans selection:bg-[#0066CC] selection:text-white overflow-x-clip">
       <style>{`
         @keyframes marquee {
           0% { transform: translateX(0); }
@@ -272,8 +237,8 @@ export default function Home({ setTab, news }) {
           50% { transform: translateY(-10px); }
         }
         @keyframes pulseGlow {
-          0%, 100% { opacity: 0.4; transform: scale(1); }
-          50% { opacity: 0.8; transform: scale(1.1); }
+          0%, 100% { opacity: 0.35; transform: scale(1); }
+          50% { opacity: 0.7; transform: scale(1.08); }
         }
         @keyframes bounceIn {
           0% { opacity: 0; transform: scale(0.88); }
@@ -281,9 +246,9 @@ export default function Home({ setTab, news }) {
           100% { opacity: 1; transform: scale(1); }
         }
         @keyframes ripple {
-          0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.45); }
-          70% { box-shadow: 0 0 0 18px rgba(2, 132, 199, 0); }
-          100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+          0% { box-shadow: 0 0 0 0 rgba(0, 102, 204, 0.45); }
+          70% { box-shadow: 0 0 0 18px rgba(0, 102, 204, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(0, 102, 204, 0); }
         }
         .animate-float { animation: floatY 4.5s ease-in-out infinite; }
         .animate-float-slow { animation: floatY 6.5s ease-in-out infinite; }
@@ -295,17 +260,17 @@ export default function Home({ setTab, news }) {
         }
         .hover-lift:hover {
           transform: translateY(-6px);
-          box-shadow: 0 20px 40px -18px rgba(3, 105, 161, 0.35);
+          box-shadow: 0 20px 40px -18px rgba(0, 102, 204, 0.35);
         }
       `}</style>
 
-      {/* ============= 1. HERO BANNER WITH 3 TRANSITIONING IMAGES UNDER LIGHT GRADIENT ============= */}
-      <section className="relative text-white py-32 px-4 text-center overflow-hidden bg-slate-900">
+      {/* ============= 1. HERO BANNER ============= */}
+      <section className="relative text-white py-32 px-4 text-center overflow-hidden bg-[#06182c]">
         {HERO_IMAGES.map((slide, index) => (
           <div
             key={slide.src}
             className={`absolute inset-0 bg-cover bg-center z-0 transition-opacity duration-[1800ms] ease-in-out ${
-              index === currentHeroImage ? 'opacity-90' : 'opacity-0'
+              index === currentHeroImage ? 'opacity-100' : 'opacity-0'
             }`}
             style={{
               backgroundImage: `url("${slide.src}")`,
@@ -318,19 +283,17 @@ export default function Home({ setTab, news }) {
           />
         ))}
 
-        {/* Light Blue-Slate Gradient Overlay so background photos stay bright and text stays crisp */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 50% 25%, rgba(2, 132, 199, 0.22), transparent 65%), linear-gradient(180deg, rgba(12, 74, 110, 0.34) 0%, rgba(15, 23, 42, 0.52) 100%)',
+              'linear-gradient(to bottom, rgba(6, 24, 44, 0.4) 0%, rgba(6, 24, 44, 0) 40%, rgba(6, 24, 44, 0) 60%, rgba(6, 24, 44, 0.5) 100%)',
           }}
         />
 
-        {/* Subtle Ambient Glows */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-sky-400/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
-        <div className="absolute bottom-10 right-10 w-72 h-72 bg-blue-300/10 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
-        <div className="absolute top-20 left-10 w-56 h-56 bg-sky-200/10 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#0066CC]/10 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
+        <div className="absolute bottom-10 right-10 w-72 h-72 bg-sky-300/10 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
+        <div className="absolute top-20 left-10 w-56 h-56 bg-[#0066CC]/10 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
 
         <div
           className="max-w-4xl mx-auto relative z-20"
@@ -339,23 +302,18 @@ export default function Home({ setTab, news }) {
             opacity: Math.max(0, 1 - scrollY / 650),
           }}
         >
-          <div className="inline-flex items-center gap-2 bg-slate-900/75 border border-sky-300/40 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider text-sky-200 mb-8 backdrop-blur-md shadow-md animate-bounce-in">
-            <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
-            Official Research Centre • ECN &amp; UNILORIN
-          </div>
-
-          <p className="text-sky-200 font-bold uppercase tracking-widest text-xs mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
+          <p className="text-sky-200 font-bold uppercase tracking-widest text-xs mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             Welcome To NACHRED
           </p>
 
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-black mb-6 tracking-tight leading-[1.15] text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.9s_ease-out_0.25s_both]">
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-black mb-6 tracking-tight leading-[1.15] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)] animate-[fadeInUp_0.9s_ease-out_0.25s_both]">
             Hydropower Resources &amp;{' '}
-            <span className="text-sky-300 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
+            <span className="text-[#3b82f6] drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
               Technology Development
             </span>
           </h1>
 
-          <p className="text-base md:text-lg text-white mb-10 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] animate-[fadeInUp_1s_ease-out_0.4s_both]">
+          <p className="text-base md:text-lg text-white mb-10 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] animate-[fadeInUp_1s_ease-out_0.4s_both]">
             A world-class centre for the advancement of knowledge in hydropower technology and management under the Energy Commission of Nigeria at the University of Ilorin.
           </p>
 
@@ -363,14 +321,14 @@ export default function Home({ setTab, news }) {
             <Link
               to="/about/history"
               onClick={() => handleNavigate('history')}
-              className="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-8 py-4 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-lg shadow-slate-950/35 hover:-translate-y-1 hover:shadow-sky-500/40 active:translate-y-0 cursor-pointer hover:scale-105 animate-ripple inline-flex items-center justify-center"
+              className="bg-[#0066CC]/90 hover:bg-[#0052A3] text-white font-semibold px-8 py-4 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#06182c]/40 hover:-translate-y-1 hover:shadow-[#0066CC]/45 active:translate-y-0 cursor-pointer hover:scale-105 animate-ripple inline-flex items-center justify-center border border-sky-200/35"
             >
               Explore NACHRED Mandate
             </Link>
             <Link
               to="/library/projects"
               onClick={() => handleNavigate('projects')}
-              className="bg-slate-900/80 hover:bg-slate-900 text-white border border-white/25 font-semibold px-8 py-4 rounded-xl text-xs uppercase tracking-wider backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-sky-300 hover:text-sky-200 cursor-pointer group inline-flex items-center gap-2 justify-center"
+              className="bg-[#06182c]/70 hover:bg-[#06182c]/90 text-white border border-sky-200/35 font-semibold px-8 py-4 rounded-xl text-xs uppercase tracking-wider backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-sky-200 hover:text-sky-200 cursor-pointer group inline-flex items-center gap-2 justify-center"
             >
               <span>Research Project</span>
               <span className="inline-block group-hover:translate-x-1.5 transition-transform duration-300">→</span>
@@ -379,21 +337,21 @@ export default function Home({ setTab, news }) {
         </div>
       </section>
 
-      {/* ============= 2. FLOATING METRICS BAR WITH CUSTOM SVG ICONS ============= */}
+      {/* ============= 2. FLOATING METRICS BAR ============= */}
       <section className="max-w-7xl mx-auto px-4 -mt-8 relative z-20 mb-12">
         <Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-900/95 border border-slate-800/80 p-4 rounded-3xl shadow-2xl backdrop-blur-xl text-white">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#06182c]/95 border border-[#0066CC]/40 p-4 rounded-3xl shadow-2xl backdrop-blur-xl text-white">
             {metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800/90 hover:border-sky-500/40 hover:-translate-y-1 transition-all duration-300 group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-[#0052A3]/25 border border-[#0066CC]/30 hover:bg-[#0066CC]/30 hover:border-sky-300/50 hover:-translate-y-1 transition-all duration-300 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                <div className="w-10 h-10 rounded-xl bg-[#0066CC]/25 border border-sky-300/30 flex items-center justify-center text-sky-300 shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                   {metric.icon}
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">{metric.label}</p>
-                  <p className="text-xs md:text-sm font-bold text-slate-200">{metric.value}</p>
+                  <p className="text-[10px] uppercase tracking-widest text-sky-200/75 font-semibold">{metric.label}</p>
+                  <p className="text-xs md:text-sm font-bold text-white">{metric.value}</p>
                 </div>
               </div>
             ))}
@@ -401,22 +359,19 @@ export default function Home({ setTab, news }) {
         </Reveal>
       </section>
 
-      {/* ============= 3. DIRECTOR'S WELCOME ADDRESS (BELOW METRICS BAR) ============= */}
+      {/* ============= 3. DIRECTOR'S WELCOME ADDRESS ============= */}
       <section className="max-w-7xl mx-auto px-4 py-8">
         <Reveal>
-          <div className="bg-white rounded-3xl p-8 md:p-12 border border-slate-100 shadow-xl shadow-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Director Institutional Card */}
-            <div className="lg:col-span-4 flex flex-col items-center">
-              <div className="w-full max-w-xs rounded-2xl overflow-hidden border-2 border-sky-200 shadow-lg bg-slate-900 group">
-                <div className="w-full h-64 overflow-hidden relative bg-gradient-to-br from-[#06182c] via-[#0c4a6e] to-[#0284c7] flex flex-col items-center justify-center p-6 text-center">
-                  <div className="w-24 h-24 rounded-full bg-white/15 border-2 border-cyan-300/60 backdrop-blur-md flex items-center justify-center text-white text-2xl font-black tracking-wider shadow-lg group-hover:scale-105 transition-transform duration-500">
-                    OA
-                  </div>
-                  <span className="mt-4 text-[10px] font-bold uppercase tracking-widest text-cyan-200 bg-[#06182c]/60 px-3 py-1 rounded-full border border-cyan-300/25">
-                    Office of the Director
-                  </span>
-                </div>
-                <div className="bg-[#0369a1] text-white px-4 py-3.5 text-left">
+          <div className="bg-white rounded-3xl p-8 md:p-12 border border-blue-100/80 shadow-xl shadow-blue-950/5 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            
+            <div className="lg:col-span-4 flex flex-col items-center w-full">
+              <div className="w-full max-w-xs rounded-2xl overflow-hidden border-2 border-[#0066CC]/40 shadow-lg group">
+                <img
+                  src={WELCOME_IMAGE}
+                  alt="Director's Welcome"
+                  className="w-full h-64 object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="bg-[#0066CC] text-white px-4 py-3.5 text-left">
                   <p className="text-sm font-black tracking-tight leading-snug">
                     Prof. Omodele Abiodun A. Eletta
                   </p>
@@ -427,13 +382,12 @@ export default function Home({ setTab, news }) {
               </div>
             </div>
 
-            {/* Welcome Address Copy */}
             <div className="lg:col-span-8 space-y-5">
               <div>
-                <span className="text-xs font-bold text-sky-600 uppercase tracking-widest bg-sky-50 px-3 py-1 rounded-full border border-sky-100 inline-block mb-3">
-                  Director&apos;s Message
+                <span className="text-[10px] font-black text-[#0066CC] uppercase tracking-widest bg-[#e0f2fe] px-3 py-1.5 rounded-full inline-block mb-3">
+                  DIRECTOR'S MESSAGE
                 </span>
-                <h2 className="text-2xl md:text-3xl font-black text-[#0369a1] tracking-tight">
+                <h2 className="text-3xl md:text-4xl font-black text-[#0052A3] tracking-tight">
                   Welcome Address
                 </h2>
               </div>
@@ -446,7 +400,7 @@ export default function Home({ setTab, news }) {
         </Reveal>
       </section>
 
-      {/* ============= 4. VISION / MISSION / MANDATE CARDS ============= */}
+      {/* ============= 4. VISION / MISSION / MANDATE ============= */}
       <section className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
@@ -489,14 +443,14 @@ export default function Home({ setTab, news }) {
               <Link
                 to={card.to}
                 onClick={() => handleNavigate(card.targetTab)}
-                className="h-full bg-white rounded-3xl p-8 border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl hover-lift transition-all duration-300 group flex flex-col justify-start relative overflow-hidden cursor-pointer block"
+                className="h-full bg-white rounded-3xl p-8 border border-blue-100/80 shadow-xl shadow-blue-950/5 hover:shadow-2xl hover-lift transition-all duration-300 group flex flex-col justify-start relative overflow-hidden cursor-pointer block"
               >
-                <div className="absolute -top-16 -right-16 w-32 h-32 bg-sky-50 rounded-full opacity-0 group-hover:opacity-100 group-hover:scale-150 transition-all duration-700 pointer-events-none"></div>
+                <div className="absolute -top-16 -right-16 w-32 h-32 bg-blue-50 rounded-full opacity-0 group-hover:opacity-100 group-hover:scale-150 transition-all duration-700 pointer-events-none"></div>
                 <div className="relative">
-                  <div className="w-14 h-14 bg-sky-50 rounded-2xl flex items-center justify-center mb-6 text-[#0284c7] group-hover:bg-[#0284c7] group-hover:text-white group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 shadow-sm">
+                  <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 text-[#0066CC] group-hover:bg-[#0066CC] group-hover:text-white group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 shadow-sm">
                     {card.icon}
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 uppercase tracking-wider mb-3 group-hover:text-[#0284c7] transition-colors">
+                  <h3 className="text-lg font-black text-slate-900 uppercase tracking-wider mb-3 group-hover:text-[#0066CC] transition-colors">
                     {card.title}
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed font-normal">{card.text}</p>
@@ -510,27 +464,27 @@ export default function Home({ setTab, news }) {
       {/* ============= 5. BACKGROUND / HISTORICAL CONTEXT SECTION ============= */}
       <section className="max-w-7xl mx-auto px-4 py-16">
         <Reveal>
-          <div className="bg-white rounded-3xl p-8 md:p-12 border border-slate-100 shadow-xl shadow-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="w-full h-full min-h-[350px] rounded-2xl overflow-hidden shadow-inner relative group bg-slate-900">
+          <div className="bg-white rounded-3xl p-8 md:p-12 border border-blue-100/80 shadow-xl shadow-blue-950/5 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="w-full h-full min-h-[350px] rounded-2xl overflow-hidden shadow-inner relative group bg-[#06182c]">
               <img
-                src={FACILITY_IMAGE}
-                alt="Hydroelectric Power Plant & River Basin Research Facility"
+                src={BACKGROUND_IMAGE}
+                alt="NACHRED Background"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-slate-900/65 backdrop-blur-md border border-white/10 text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                <p className="text-xs font-bold text-sky-400">NACHRED Building • University of Ilorin</p>
-                <p className="text-[11px] text-slate-300">Kilometre 18, Ajase-Ipo Road, Ilorin, Kwara State</p>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#06182c]/85 via-transparent to-transparent"></div>
+              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#06182c]/75 backdrop-blur-md border border-sky-300/20 text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                <p className="text-xs font-bold text-sky-300">NACHRED Building • University of Ilorin</p>
+                <p className="text-[11px] text-slate-200">Kilometre 18, Ajase-Ipo Road, Ilorin, Kwara State</p>
               </div>
             </div>
 
             <div className="space-y-6">
               <div>
-                <span className="text-xs font-bold text-sky-600 uppercase tracking-widest bg-sky-50 px-3 py-1 rounded-full border border-sky-100 inline-block mb-3 hover:scale-105 transition-transform duration-300">
+                <span className="text-xs font-bold text-[#0066CC] uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full border border-blue-100 inline-block mb-3 hover:scale-105 transition-transform duration-300">
                   Historical Context
                 </span>
                 <h3 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                  Background of <span className="text-[#0284c7]">NACHRED</span>
+                  Background of <span className="text-[#0066CC]">NACHRED</span>
                 </h3>
               </div>
 
@@ -546,7 +500,7 @@ export default function Home({ setTab, news }) {
                 <Link
                   to="/about/history"
                   onClick={() => handleNavigate('history')}
-                  className="inline-flex items-center gap-3 bg-slate-900 hover:bg-[#0284c7] text-white font-semibold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-md cursor-pointer hover:-translate-y-1 hover:shadow-xl group"
+                  className="inline-flex items-center gap-3 bg-[#06182c] hover:bg-[#0066CC] text-white font-semibold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-md cursor-pointer hover:-translate-y-1 hover:shadow-xl group"
                 >
                   <span>Read Full Mandate &amp; History</span>
                   <span className="text-base group-hover:translate-x-2 transition-transform duration-300">→</span>
@@ -563,33 +517,36 @@ export default function Home({ setTab, news }) {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h3 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-wider mb-3">Executive Team</h3>
             <p className="text-sm text-slate-500 leading-relaxed">
-              Leadership guiding hydropower research, engineering innovation, and institutional governance at NACHRED.
+              Apex national and leadership authority guiding the overarching strategic vision of ECN and NACHRED.
             </p>
           </div>
         </Reveal>
 
-        <div className="flex flex-wrap justify-center items-center gap-8 max-w-5xl mx-auto mb-8">
+        <div className="flex flex-wrap justify-center items-center gap-8 max-w-5xl mx-auto mb-12">
           {executiveTeam.map((member, i) => (
             <Reveal key={member.id} delay={i * 150}>
               <div
-                className={`${member.sizeClass} bg-white rounded-3xl p-4 shadow-xl border-2 border-sky-300 flex flex-col justify-between group hover:shadow-2xl hover:border-sky-500 transition-all duration-500 hover:-translate-y-2`}
+                className={`${member.sizeClass} bg-white rounded-3xl p-3 sm:p-4 shadow-xl border-2 border-[#0066CC]/45 flex flex-col justify-between group hover:shadow-2xl hover:border-[#0066CC] transition-all duration-500`}
               >
-                <div className="w-full h-60 bg-gradient-to-br from-[#06182c] via-[#0c4a6e] to-[#0284c7] rounded-2xl overflow-hidden mb-4 border border-sky-200 relative flex flex-col items-center justify-center p-6 text-center">
-                  <div className="w-24 h-24 rounded-full bg-white/15 border-2 border-cyan-300/60 backdrop-blur-md flex items-center justify-center text-white text-2xl font-black tracking-wider shadow-lg group-hover:scale-110 transition-transform duration-500">
-                    {member.initials}
-                  </div>
-                  <span className="mt-4 text-[10px] font-bold uppercase tracking-widest text-cyan-200 bg-[#06182c]/60 px-3 py-1 rounded-full border border-cyan-300/25">
-                    {member.title}
-                  </span>
+                {/* Large Portrait Image */}
+                <div className="w-full h-[340px] sm:h-[400px] rounded-2xl overflow-hidden mb-4 border border-blue-100 relative bg-slate-50">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                  />
                 </div>
 
-                <div className="mt-auto">
-                  <div className="bg-[#0369a1] text-white text-center font-black text-xs sm:text-sm py-3 px-2 rounded-xl uppercase tracking-wider mb-2 shadow-inner group-hover:bg-sky-600 transition-colors duration-500">
-                    {member.name}
-                  </div>
-                  <div className="bg-[#0c4a6e] text-sky-100 text-center font-medium text-[10px] sm:text-xs py-3 px-2 rounded-xl uppercase tracking-wide leading-relaxed whitespace-pre-line shadow-inner">
-                    {member.role}
-                  </div>
+                {/* Name Pill */}
+                <div className={`${member.nameClass} text-center font-black text-xs sm:text-sm py-3.5 px-4 rounded-xl uppercase tracking-wide mb-2 shadow-sm`}>
+                  {member.name}
+                </div>
+
+                {/* Title / Portfolio Pill */}
+                <div className={`${member.titleClass} text-center font-bold text-[10px] sm:text-xs py-3 px-4 rounded-xl uppercase tracking-wide leading-relaxed shadow-sm`}>
+                  {member.title}
+                  <br />
+                  <span className="font-medium text-sky-100">{member.subtitle}</span>
                 </div>
               </div>
             </Reveal>
@@ -601,10 +558,10 @@ export default function Home({ setTab, news }) {
             <Link
               to="/about/management"
               onClick={() => handleNavigate('management')}
-              className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0284c7] hover:text-sky-700 bg-sky-50 hover:bg-sky-100/80 px-6 py-3 rounded-2xl border border-sky-200 transition-all shadow-sm cursor-pointer group hover:-translate-y-1 hover:shadow-md"
+              className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#0066CC] hover:text-white bg-blue-50 hover:bg-[#0066CC] px-8 py-3.5 rounded-full border-2 border-[#0066CC] transition-all shadow-sm cursor-pointer group hover:-translate-y-1 hover:shadow-lg"
             >
               <span>Meet the Full NACHRED Team</span>
-              <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
+              <span className="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
             </Link>
           </div>
         </Reveal>
@@ -619,7 +576,7 @@ export default function Home({ setTab, news }) {
               onClick={() => handleNavigate('contributions')}
               className="inline-block group"
             >
-              <h3 className="text-2xl md:text-3xl font-black text-slate-900 group-hover:text-[#0284c7] transition-colors uppercase tracking-wider mb-3">
+              <h3 className="text-2xl md:text-3xl font-black text-slate-900 group-hover:text-[#0066CC] transition-colors uppercase tracking-wider mb-3">
                 Recent Contribution &amp; Events
               </h3>
             </Link>
@@ -634,25 +591,25 @@ export default function Home({ setTab, news }) {
             const matchedImage = ACTIVITY_IMAGES[idx % ACTIVITY_IMAGES.length];
             return (
               <Reveal key={idx} delay={idx * 130}>
-                <div className="h-full bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col overflow-hidden group">
-                  <div className="w-full h-48 overflow-hidden relative bg-slate-900">
+                <div className="h-full bg-white rounded-3xl border border-blue-100/80 shadow-xl shadow-blue-950/5 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col overflow-hidden group">
+                  <div className="w-full h-48 overflow-hidden relative bg-[#06182c]">
                     <img
                       src={matchedImage}
                       alt={item.title}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div className="absolute top-3 right-3 bg-slate-900/75 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full group-hover:bg-sky-600 transition-colors duration-300">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#06182c]/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div className="absolute top-3 right-3 bg-[#06182c]/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full group-hover:bg-[#0066CC] transition-colors duration-300">
                       {item.location || 'Ilorin'}
                     </div>
                   </div>
 
                   <div className="p-8 flex flex-col justify-between flex-grow">
                     <div>
-                      <span className="text-[11px] text-sky-600 font-bold uppercase tracking-wider block mb-3">
+                      <span className="text-[11px] text-[#0066CC] font-bold uppercase tracking-wider block mb-3">
                         {item.date}
                       </span>
-                      <h4 className="font-bold text-slate-900 text-base mb-3 leading-snug group-hover:text-[#0284c7] transition-colors duration-300">
+                      <h4 className="font-bold text-slate-900 text-base mb-3 leading-snug group-hover:text-[#0066CC] transition-colors duration-300">
                         {item.title}
                       </h4>
                       <p className="text-sm text-slate-500 leading-relaxed mb-6 font-normal">
@@ -664,7 +621,7 @@ export default function Home({ setTab, news }) {
                       <button
                         type="button"
                         onClick={() => setSelectedActivity({ ...item, matchedImage })}
-                        className="text-xs font-bold text-slate-600 hover:text-[#0284c7] transition-colors cursor-pointer"
+                        className="text-xs font-bold text-slate-600 hover:text-[#0066CC] transition-colors cursor-pointer"
                       >
                         Quick View
                       </button>
@@ -672,7 +629,7 @@ export default function Home({ setTab, news }) {
                       <Link
                         to="/library/contributions"
                         onClick={() => handleNavigate('contributions')}
-                        className="text-xs font-extrabold uppercase tracking-wider text-[#0284c7] hover:text-[#0369a1] inline-flex items-center gap-1 group/link"
+                        className="text-xs font-extrabold uppercase tracking-wider text-[#0066CC] hover:text-[#0052A3] inline-flex items-center gap-1 group/link"
                       >
                         <span>Contributions</span>
                         <span className="group-hover/link:translate-x-1 transition-transform">→</span>
@@ -689,23 +646,23 @@ export default function Home({ setTab, news }) {
       {/* ============= 8. OFFICIAL CONTACT CHANNELS ============= */}
       <section className="max-w-7xl mx-auto px-4 py-8">
         <Reveal>
-          <div className="bg-white rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 overflow-hidden">
+          <div className="bg-white rounded-3xl shadow-xl shadow-blue-950/5 border border-blue-100/80 overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-2">
-              <div className="relative min-h-[350px] lg:min-h-full overflow-hidden group bg-slate-900">
+              <div className="relative min-h-[350px] lg:min-h-full overflow-hidden group bg-[#06182c]">
                 <img
                   src={CONTACT_BANNER_IMAGE}
-                  alt="Hydroelectric Dam & River Resource Assessment"
+                  alt="Contact Banner"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1500ms] ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#06182c]/60 via-[#06182c]/20 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 p-8 text-white">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-sky-400 mb-1 block animate-pulse">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-sky-300 mb-1 block animate-pulse">
                     National Centre for Hydropower Research &amp; Development
                   </span>
                   <h3 className="text-xl font-black uppercase tracking-wide mb-1">
                     University of Ilorin
                   </h3>
-                  <p className="text-xs text-slate-300">Ilorin, Kwara State, Nigeria</p>
+                  <p className="text-xs text-sky-100/85">Ilorin, Kwara State, Nigeria</p>
                 </div>
               </div>
 
@@ -714,22 +671,22 @@ export default function Home({ setTab, news }) {
                   Official Contact Channels
                 </h3>
                 <div className="space-y-4 mb-8">
-                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-sky-200 transition-colors">
-                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#0284c7] flex items-center justify-center shrink-0 font-bold">📍</div>
+                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#0066CC]/35 transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0066CC] flex items-center justify-center shrink-0 font-bold">📍</div>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-900">Address</p>
                       <p className="text-xs text-slate-600 mt-0.5">NACHRED Building, University of Ilorin, Ilorin, Nigeria</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-sky-200 transition-colors">
-                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#0284c7] flex items-center justify-center shrink-0 font-bold">✉️</div>
+                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#0066CC]/35 transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0066CC] flex items-center justify-center shrink-0 font-bold">✉️</div>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-900">Email Inquiries</p>
-                      <p className="text-xs text-slate-600 mt-0.5 break-all">director.nachred@unilorin.edu.ng ; nachredilorin@gmail.com</p>
+                      <p className="text-xs text-slate-600 mt-0.5 break-all">director.nachred@unilorin.edu.ng</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-sky-200 transition-colors">
-                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#0284c7] flex items-center justify-center shrink-0 font-bold">📞</div>
+                  <div className="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#0066CC]/35 transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0066CC] flex items-center justify-center shrink-0 font-bold">📞</div>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-900">Phone</p>
                       <p className="text-xs text-slate-600 mt-0.5">+2348035817674</p>
@@ -739,7 +696,7 @@ export default function Home({ setTab, news }) {
                 <Link
                   to="/contact"
                   onClick={() => handleNavigate('contact')}
-                  className="block w-full text-center bg-[#0284c7] hover:bg-sky-700 text-white font-semibold py-4 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-lg shadow-sky-900/20 hover:-translate-y-0.5 cursor-pointer"
+                  className="block w-full text-center bg-[#0066CC] hover:bg-[#0052A3] text-white font-semibold py-4 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#0066CC]/25 hover:-translate-y-0.5 cursor-pointer"
                 >
                   Get In Touch With Us →
                 </Link>
@@ -749,7 +706,7 @@ export default function Home({ setTab, news }) {
         </Reveal>
       </section>
 
-      {/* ============= 9. OUR TRUSTED PARTNERS (CONTAINED WHITE CARD MARQUEE) ============= */}
+      {/* ============= 9. OUR TRUSTED PARTNERS ============= */}
       <section className="py-20 px-4">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -761,8 +718,7 @@ export default function Home({ setTab, news }) {
             </p>
           </div>
 
-          <div className="relative max-w-5xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 py-10 overflow-hidden">
-            {/* Soft left & right edge fade masks */}
+          <div className="relative max-w-5xl mx-auto bg-white rounded-3xl shadow-xl shadow-blue-950/5 border border-blue-100/80 py-10 overflow-hidden">
             <div className="absolute top-0 left-0 w-16 sm:w-24 h-full bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none"></div>
             <div className="absolute top-0 right-0 w-16 sm:w-24 h-full bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none"></div>
 
@@ -770,14 +726,14 @@ export default function Home({ setTab, news }) {
               {[...partners, ...partners].map((partner, idx) => (
                 <div
                   key={idx}
-                  className="w-56 bg-slate-50/80 hover:bg-white border border-slate-100 hover:border-sky-300 rounded-2xl p-7 flex flex-col items-center text-center shrink-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-sky-900/5 group"
+                  className="w-56 bg-slate-50/80 hover:bg-white border border-slate-100 hover:border-[#0066CC]/50 rounded-2xl p-7 flex flex-col items-center text-center shrink-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066CC]/10 group"
                 >
-                  <div className="w-20 h-20 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center mb-4 p-3 group-hover:scale-105 group-hover:border-sky-200 transition-all duration-300">
-                    <span className="text-sm font-black tracking-wider text-[#0284c7]">
+                  <div className="w-20 h-20 rounded-2xl bg-white border border-blue-100 shadow-sm flex items-center justify-center mb-4 p-3 group-hover:scale-105 group-hover:border-[#0066CC]/40 transition-all duration-300">
+                    <span className="text-sm font-black tracking-wider text-[#0066CC]">
                       {partner.badge}
                     </span>
                   </div>
-                  <h4 className="text-sm font-black text-slate-900 uppercase tracking-wide group-hover:text-[#0284c7] transition-colors">
+                  <h4 className="text-sm font-black text-slate-900 uppercase tracking-wide group-hover:text-[#0066CC] transition-colors">
                     {partner.name}
                   </h4>
                   <p className="text-xs text-slate-500 mt-1 leading-snug">

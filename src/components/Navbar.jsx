@@ -102,56 +102,74 @@ const Navbar = () => {
       >
         <div
           className={`max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center gap-4 transition-all duration-300 ${
-            scrolled ? 'py-3.5 md:py-4' : 'py-4 md:py-5'
+            scrolled ? 'py-2 md:py-3' : 'py-3 md:py-4'
           }`}
         >
           {/* Logo Area */}
-          <Link to="/" className="flex items-center gap-3 sm:gap-4 shrink-0 min-w-0 group">
-            <div className="flex -space-x-3 shrink-0">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-[#0369a1] bg-gradient-to-br from-[#06182c] to-[#0c4a6e] flex items-center justify-center relative z-10 shadow-sm group-hover:scale-105 transition-transform duration-300">
-                <div className="w-4 h-4 sm:w-5 sm:h-5 bg-cyan-300 rounded-full shadow-sm shadow-cyan-300/60" />
-              </div>
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-cyan-300/70 bg-sky-50 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300">
-                <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-[#0284c7] rounded-full" />
-              </div>
+          <div className="flex items-center gap-4 sm:gap-5 shrink-0 min-w-0">
+            
+            {/* Logos Container - Using negative margin to pull them tightly together */}
+            <div className="flex items-center gap-0 shrink-0">
+              {/* ECN Logo - Links to ECN Website, Bigger Size */}
+              <a 
+                href="https://energy.gov.ng/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="transition-transform duration-300 hover:scale-105 z-10"
+              >
+                <img
+                  src="/images/ecn-logo.png"
+                  alt="Energy Commission of Nigeria Logo"
+                  className="h-16 sm:h-24 w-auto object-contain"
+                />
+              </a>
+
+              {/* NACHRED Logo - Pulled in with negative margin */}
+              <Link 
+                to="/" 
+                className="-ml-5 sm:-ml-8 transition-transform duration-300 hover:scale-105 shrink-0 z-20"
+              >
+                <img
+                  src="/images/nachred-logo.png"
+                  alt="NACHRED Logo"
+                  className="h-12 sm:h-16 w-auto object-contain rounded-full border border-slate-100 shadow-sm"
+                />
+              </Link>
             </div>
 
-            <div className="flex flex-col min-w-0">
-              <span className="text-base sm:text-xl font-black text-[#06182c] group-hover:text-[#0284c7] transition-colors tracking-wider uppercase leading-none">
-                NACHRED
+            {/* Text Container */}
+            <Link to="/" className="flex flex-col min-w-0 group">
+              <span className="text-[11px] sm:text-[13px] font-black text-[#06182c] uppercase leading-[1.15] tracking-normal group-hover:text-[#0284c7] transition-colors">
+                National Centre for Hydropower<br/>Research and Development
               </span>
-              <p className="text-[9px] sm:text-[10px] font-extrabold text-slate-500 max-w-[185px] sm:max-w-[230px] leading-snug uppercase tracking-wider mt-1">
-                National Centre for Hydropower Research and Development
+              <p className="text-[9px] sm:text-[10px] font-extrabold text-[#64748b] uppercase tracking-widest mt-1">
+                University of Ilorin Campus
               </p>
-            </div>
-          </Link>
+            </Link>
+          </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-9 text-xs md:text-sm font-extrabold text-[#06182c] uppercase tracking-wider">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-xs md:text-sm font-extrabold text-[#06182c] uppercase tracking-wider">
             <Link
               to="/"
               className={`${linkBase} ${
                 isActive('/')
-                  ? 'text-[#0284c7] after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
+                  ? 'text-[#0284c7] after:content-[""] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-1 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
                   : 'hover:text-[#0284c7]'
               }`}
             >
               Home
             </Link>
 
-            {/* About Us Dropdown (Click + Hover) */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenDropdown('about')}
-              onMouseLeave={() => setOpenDropdown((prev) => (prev === 'about' ? null : prev))}
-            >
+            {/* About Us Dropdown (Click Only - Stable) */}
+            <div className="relative">
               <button
                 type="button"
                 aria-expanded={openDropdown === 'about'}
                 onClick={() => toggleDropdown('about')}
                 className={`relative flex items-center gap-1.5 font-extrabold hover:text-[#0284c7] transition-colors py-2 uppercase text-xs md:text-sm tracking-wider cursor-pointer whitespace-nowrap ${
                   pathname.startsWith('/about')
-                    ? 'text-[#0284c7] after:content-[""] after:absolute after:bottom-0.5 after:left-0 after:w-full after:h-0.5 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
+                    ? 'text-[#0284c7] after:content-[""] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-1 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
                     : ''
                 }`}
               >
@@ -188,19 +206,15 @@ const Navbar = () => {
               </div>
             </div>
 
-            {/* News Dropdown (ECN News -> Iframe Modal | NACHRED News -> Contributions Page) */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenDropdown('news')}
-              onMouseLeave={() => setOpenDropdown((prev) => (prev === 'news' ? null : prev))}
-            >
+            {/* News Dropdown (Click Only - Stable) */}
+            <div className="relative">
               <button
                 type="button"
                 aria-expanded={openDropdown === 'news'}
                 onClick={() => toggleDropdown('news')}
                 className={`relative flex items-center gap-1.5 font-extrabold hover:text-[#0284c7] transition-colors py-2 uppercase text-xs md:text-sm tracking-wider cursor-pointer whitespace-nowrap ${
                   newsModalOpen || isActive('/library/contributions')
-                    ? 'text-[#0284c7] after:content-[""] after:absolute after:bottom-0.5 after:left-0 after:w-full after:h-0.5 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
+                    ? 'text-[#0284c7] after:content-[""] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-1 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
                     : ''
                 }`}
               >
@@ -243,19 +257,15 @@ const Navbar = () => {
               </div>
             </div>
 
-            {/* Library Dropdown (Click + Hover) */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenDropdown('library')}
-              onMouseLeave={() => setOpenDropdown((prev) => (prev === 'library' ? null : prev))}
-            >
+            {/* Library Dropdown (Click Only - Stable) */}
+            <div className="relative">
               <button
                 type="button"
                 aria-expanded={openDropdown === 'library'}
                 onClick={() => toggleDropdown('library')}
                 className={`relative flex items-center gap-1.5 font-extrabold hover:text-[#0284c7] transition-colors py-2 uppercase text-xs md:text-sm tracking-wider cursor-pointer whitespace-nowrap ${
                   pathname.startsWith('/library')
-                    ? 'text-[#0284c7] after:content-[""] after:absolute after:bottom-0.5 after:left-0 after:w-full after:h-0.5 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
+                    ? 'text-[#0284c7] after:content-[""] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-1 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
                     : ''
                 }`}
               >
@@ -296,7 +306,7 @@ const Navbar = () => {
               to="/contact"
               className={`${linkBase} ${
                 isActive('/contact')
-                  ? 'text-[#0284c7] after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
+                  ? 'text-[#0284c7] after:content-[""] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-1 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
                   : 'hover:text-[#0284c7]'
               }`}
             >

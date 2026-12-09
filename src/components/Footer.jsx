@@ -1,7 +1,7 @@
 // src/components/Footer.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe } from 'lucide-react';
 
 const FacebookIcon = () => (
   <svg viewBox="0 0 24 24" className="w-6 h-6 fill-current" aria-hidden="true">
@@ -66,29 +66,37 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
           
           {/* Brand & Contact */}
-          <div className="min-w-0">
-            <Link to="/" className="inline-flex items-center gap-3 mb-4 group">
-              <div className="flex -space-x-2.5 shrink-0">
-                <div className="w-9 h-9 rounded-full border-2 border-sky-400 bg-slate-900 flex items-center justify-center relative z-10">
-                  <div className="w-4 h-4 bg-[#0284c7] rounded-full"></div>
-                </div>
-                <div className="w-9 h-9 rounded-full border-2 border-sky-300/50 bg-sky-950 flex items-center justify-center">
-                  <div className="w-3.5 h-3.5 border-2 border-sky-300 rounded-full"></div>
-                </div>
-              </div>
-              <span className="text-lg font-black text-white tracking-wider uppercase group-hover:text-sky-300 transition-colors">
-                NACHRED
-              </span>
-            </Link>
+          <div className="min-w-0 flex flex-col items-start">
+            
+            {/* Logos Container - Flush to the left edge */}
+            <div className="flex items-center gap-0 mb-4 shrink-0">
+              <a 
+                href="https://energy.gov.ng/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="z-10"
+              >
+                <img
+                  src="/images/ecn-logo.png"
+                  alt="Energy Commission of Nigeria Logo"
+                  className="h-14 sm:h-16 w-auto object-contain"
+                />
+              </a>
+              <img
+                src="/images/nachred-logo.png"
+                alt="NACHRED Logo"
+                className="-ml-3 sm:-ml-4 h-10 sm:h-12 w-auto object-contain rounded-full border border-slate-100 shadow-sm z-20"
+              />
+            </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed mb-5">
+            <p className="text-xs text-slate-400 leading-relaxed mb-5 text-left">
               National Centre for Hydropower Research and Development, University of Ilorin, Nigeria.
             </p>
 
-            <div className="space-y-2.5 text-xs text-slate-300">
+            <div className="space-y-2.5 text-xs text-slate-300 text-left">
               <div className="flex items-start gap-2.5">
                 <MapPin size={15} className="text-sky-400 shrink-0 mt-0.5" />
-                <span>NACHRED Building, University of Ilorin, Ilorin, Kwara State, Nigeria</span>
+                <span>KM 18, Ilorin-Ajase Ipo Road, Adjacent to ARMTI, Ilorin, Kwara State</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone size={15} className="text-sky-400 shrink-0" />
@@ -99,8 +107,10 @@ const Footer = () => {
                 <span className="break-all">director.nachred@unilorin.edu.ng</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail size={15} className="text-sky-400 shrink-0" />
-                <span className="break-all">nachredilorin@gmail.com</span>
+                <Globe size={15} className="text-sky-400 shrink-0" />
+                <a href="http://www.nachred.org.ng" target="_blank" rel="noopener noreferrer" className="hover:text-sky-300 transition-colors">
+                  www.nachred.org.ng
+                </a>
               </div>
             </div>
           </div>
