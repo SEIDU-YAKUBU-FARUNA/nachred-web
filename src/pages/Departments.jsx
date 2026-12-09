@@ -12,6 +12,9 @@ import {
   Wrench,
   ShoppingBag,
   Scale,
+  Database,
+  Map,
+  Droplets,
 } from 'lucide-react';
 
 const DEPARTMENTS_HERO_IMAGE =
@@ -66,28 +69,46 @@ const Departments = () => {
 
   const technicalDepts = [
     {
-      name: 'Turbo-machines Design and Construction',
+      name: 'Turbo-machines Design and Construction (TMD&C)',
       code: '01',
-      focus: 'Turbine engineering, hydraulic machinery prototyping, and mechanical fabrication.',
+      focus: 'designs, develops, tests, and optimizes turbines and turbo-machinery for efficient hydropower generation, research, and sustainable energy solutions development.',
       icon: <Settings size={24} />,
     },
     {
-      name: 'Environmental Management',
+      name: 'Environmental Management (EM)',
       code: '02',
-      focus: 'Ecological impact assessment, watershed protection, and sustainable dam operations.',
+      focus: 'assesses, mitigates, and manages environmental impacts of hydropower projects, ensuring sustainable development and compliance with regulations.',
       icon: <Leaf size={24} />,
     },
     {
-      name: 'Power Systems Equipment Development and Instrumentation',
+      name: 'Power Systems Equipment Development and Instrumentation (PSED&I)',
       code: '03',
-      focus: 'Generation controls, grid/off-grid electrical systems, and telemetry sensors.',
+      focus: 'designs, develops, and instruments power systems equipment, enhancing efficiency, reliability, and performance of hydropower generation and transmission systems.',
       icon: <Zap size={24} />,
     },
     {
-      name: 'Hydrology and Meteorology',
+      name: 'Hydrology and Meteorology (H&M)',
       code: '04',
-      focus: 'River flow modeling, rainfall & climate data, and hydropower resource assessment.',
+      focus: 'studies and analyzes water resources, precipitation, and weather patterns to inform hydropower development, operation, and management decisions.',
       icon: <CloudRain size={24} />,
+    },
+    {
+      name: 'Geology and Survey (G&S)',
+      code: '05',
+      focus: 'conducts geological investigations, site characterization, and surveying to inform hydropower project design, construction, and risk assessment.',
+      icon: <Map size={24} />,
+    },
+    {
+      name: 'Data Management and Statistics (DM&S)',
+      code: '06',
+      focus: 'collects, analyzes, and interprets data to support informed decision-making, research, and optimization in hydropower development and operations.',
+      icon: <Database size={24} />,
+    },
+    {
+      name: 'Water Resources Engineering (WRE)',
+      code: '07',
+      focus: 'develops and manages water resource infrastructure, focusing on dams, reservoirs, and irrigation systems to support hydropower generation and sustainable water supply.',
+      icon: <Droplets size={24} />,
     },
   ];
 
@@ -132,7 +153,7 @@ const Departments = () => {
   const summaryMetrics = [
     {
       label: 'Research Divisions',
-      value: '4 Technical Departments',
+      value: '7 Technical Departments',
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" />
@@ -161,7 +182,7 @@ const Departments = () => {
   ];
 
   return (
-    <div className="bg-slate-50 min-h-screen text-slate-800 font-sans selection:bg-sky-500 selection:text-white pb-24 overflow-x-clip">
+    <div className="bg-white min-h-screen text-slate-800 font-sans selection:bg-[#3B7BF6] selection:text-white pb-24 overflow-x-clip">
       <style>{`
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(24px); }
@@ -189,12 +210,12 @@ const Departments = () => {
         }
         .hover-lift:hover {
           transform: translateY(-6px);
-          box-shadow: 0 20px 40px -18px rgba(3, 105, 161, 0.3);
+          box-shadow: 0 20px 40px -18px rgba(59, 123, 246, 0.3);
         }
       `}</style>
 
-      {/* ============= 1. SUB-HERO BANNER ============= */}
-      <section className="relative text-white py-12 md:py-14 px-4 text-center overflow-hidden bg-slate-900">
+      {/* ============= 1. SUB-HERO BANNER (Consistent Design System) ============= */}
+      <section className="relative text-white py-20 px-4 text-center overflow-hidden bg-[#0B1120]">
         <div
           className="absolute inset-0 bg-cover bg-center z-0 opacity-90"
           style={{
@@ -204,19 +225,19 @@ const Departments = () => {
           }}
         />
 
-        {/* Reference-Matched Slate & Sky Scrim */}
+        {/* Consistent 135deg Dark Slate/Midnight Gradient */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 50% 25%, rgba(2, 132, 199, 0.24), transparent 65%), linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(12, 74, 110, 0.48) 55%, rgba(15, 23, 42, 0.64) 100%)',
+              'linear-gradient(135deg, rgba(11, 17, 32, 0.88) 0%, rgba(15, 23, 42, 0.74) 50%, rgba(11, 17, 32, 0.92) 100%)',
           }}
         />
 
-        {/* Subtle Ambient Glows */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-sky-400/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
-        <div className="absolute bottom-4 right-10 w-60 h-60 bg-blue-300/10 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
-        <div className="absolute top-8 left-10 w-48 h-48 bg-sky-200/10 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
+        {/* Ambient Glows matched to #3B7BF6 / #2563EB / #4B89FF */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#3B7BF6]/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
+        <div className="absolute bottom-4 right-10 w-60 h-60 bg-[#2563EB]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
+        <div className="absolute top-8 left-10 w-48 h-48 bg-[#4B89FF]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
 
         <div
           className="max-w-4xl mx-auto relative z-20"
@@ -225,18 +246,18 @@ const Departments = () => {
             opacity: Math.max(0.2, 1 - scrollY / 500),
           }}
         >
-          <div className="inline-flex items-center gap-2 bg-slate-900/75 border border-sky-300/35 px-4 py-1 rounded-full text-xs font-semibold tracking-wider text-sky-200 mb-3 backdrop-blur-md shadow-md animate-bounce-in">
-            <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+          <div className="inline-flex items-center gap-2 bg-[#0B1120]/75 border border-[#93C5FD]/35 px-4 py-1 rounded-full text-xs font-semibold tracking-wider text-[#93C5FD] mb-3 backdrop-blur-md shadow-md animate-bounce-in">
+            <span className="w-2 h-2 rounded-full bg-[#93C5FD] animate-pulse"></span>
             Organisational Structure &bull; ECN &amp; UNILORIN
           </div>
 
-          <p className="text-sky-200/95 font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
+          <p className="text-[#93C5FD] font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             Research Divisions &amp; Support Units Driving NACHRED
           </p>
 
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-black mb-3 tracking-tight leading-[1.15] text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.9s_ease-out_0.25s_both]">
             Departments &amp;{' '}
-            <span className="text-sky-300 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">Units</span>
+            <span className="text-[#4B89FF] drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">Units</span>
           </h1>
 
           <p className="text-sm md:text-base text-slate-100 max-w-2xl mx-auto leading-relaxed font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] animate-[fadeInUp_1s_ease-out_0.4s_both]">
@@ -248,13 +269,13 @@ const Departments = () => {
       {/* ============= 2. FLOATING METRICS BAR ============= */}
       <section className="max-w-6xl mx-auto px-4 -mt-6 relative z-20 mb-14">
         <Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-900/95 border border-slate-800/80 p-4 rounded-3xl shadow-2xl backdrop-blur-xl text-white">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#0B1120]/95 border border-slate-800/80 p-4 rounded-3xl shadow-2xl backdrop-blur-xl text-white">
             {summaryMetrics.map((metric) => (
               <div
                 key={metric.label}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800/90 hover:border-sky-500/40 hover:-translate-y-1 transition-all duration-300 group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800/90 hover:border-[#3B7BF6]/40 hover:-translate-y-1 transition-all duration-300 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                <div className="w-10 h-10 rounded-xl bg-[#3B7BF6]/10 border border-[#3B7BF6]/20 flex items-center justify-center text-[#4B89FF] shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                   {metric.icon}
                 </div>
                 <div>
@@ -271,13 +292,13 @@ const Departments = () => {
       <section className="max-w-6xl mx-auto px-4 py-8">
         <Reveal>
           <div className="mb-10">
-            <span className="text-xs font-bold text-sky-600 uppercase tracking-widest bg-sky-50 px-3 py-1 rounded-full border border-sky-100 inline-block mb-3">
+            <span className="text-xs font-bold text-[#3B7BF6] uppercase tracking-widest bg-[#3B7BF6]/5 px-3 py-1 rounded-full border border-[#3B7BF6]/10 inline-block mb-3">
               Research &amp; Engineering
             </span>
             <div className="flex items-center gap-4">
-              <div className="w-1.5 h-7 bg-[#0284c7] rounded-full"></div>
+              <div className="w-1.5 h-7 bg-[#3B7BF6] rounded-full"></div>
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                Technical <span className="text-[#0284c7]">Departments</span>
+                Technical <span className="text-[#3B7BF6]">Departments</span>
               </h2>
               <div className="h-px bg-slate-200 flex-grow hidden sm:block"></div>
             </div>
@@ -287,18 +308,18 @@ const Departments = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {technicalDepts.map((dept, index) => (
             <Reveal key={dept.name} delay={index * 110}>
-              <div className="h-full bg-white rounded-3xl p-8 border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl hover:border-sky-300 hover-lift transition-all duration-300 group relative overflow-hidden flex flex-col justify-between">
-                <div className="absolute -top-16 -right-16 w-32 h-32 bg-sky-50 rounded-full opacity-0 group-hover:opacity-100 group-hover:scale-150 transition-all duration-700 pointer-events-none"></div>
+              <div className="h-full bg-white rounded-3xl p-8 border border-slate-100 shadow-xl shadow-slate-100 hover:shadow-2xl hover:border-[#3B7BF6] hover-lift transition-all duration-300 group relative overflow-hidden flex flex-col justify-between">
+                <div className="absolute -top-16 -right-16 w-32 h-32 bg-[#3B7BF6]/5 rounded-full opacity-0 group-hover:opacity-100 group-hover:scale-150 transition-all duration-700 pointer-events-none"></div>
 
                 <div className="relative flex items-start gap-5">
-                  <div className="w-14 h-14 bg-sky-50 rounded-2xl flex items-center justify-center text-[#0284c7] shrink-0 group-hover:bg-[#0284c7] group-hover:text-white group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 shadow-sm">
+                  <div className="w-14 h-14 bg-[#3B7BF6]/5 rounded-2xl flex items-center justify-center text-[#3B7BF6] shrink-0 group-hover:bg-[#3B7BF6] group-hover:text-white group-hover:rotate-6 group-hover:scale-110 transition-all duration-500 shadow-sm">
                     {dept.icon}
                   </div>
                   <div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-sky-600 block mb-1">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#3B7BF6] block mb-1">
                       Department {dept.code}
                     </span>
-                    <h3 className="text-base md:text-lg font-black text-slate-900 leading-snug mb-2 group-hover:text-[#0284c7] transition-colors">
+                    <h3 className="text-base md:text-lg font-black text-slate-900 leading-snug mb-2 group-hover:text-[#3B7BF6] transition-colors">
                       {dept.name}
                     </h3>
                     <p className="text-xs md:text-sm text-slate-500 leading-relaxed">
@@ -317,13 +338,13 @@ const Departments = () => {
         <Reveal>
           <div className="bg-white rounded-3xl p-8 md:p-12 border border-slate-100 shadow-xl shadow-slate-100">
             <div className="mb-8">
-              <span className="text-xs font-bold text-sky-600 uppercase tracking-widest bg-sky-50 px-3 py-1 rounded-full border border-sky-100 inline-block mb-3">
+              <span className="text-xs font-bold text-[#3B7BF6] uppercase tracking-widest bg-[#3B7BF6]/5 px-3 py-1 rounded-full border border-[#3B7BF6]/10 inline-block mb-3">
                 Governance &amp; Operations
               </span>
               <div className="flex items-center gap-4">
-                <div className="w-1.5 h-7 bg-[#0284c7] rounded-full"></div>
+                <div className="w-1.5 h-7 bg-[#3B7BF6] rounded-full"></div>
                 <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                  Administrative <span className="text-[#0284c7]">Units</span>
+                  Administrative <span className="text-[#3B7BF6]">Units</span>
                 </h2>
               </div>
             </div>
@@ -333,13 +354,13 @@ const Departments = () => {
                 <div
                   key={unit.name}
                   style={{ transitionDelay: `${index * 40}ms` }}
-                  className="flex items-center gap-4 bg-slate-50/80 hover:bg-white p-4 rounded-2xl border border-slate-100 hover:border-sky-300 hover:shadow-md transition-all duration-300 group"
+                  className="flex items-center gap-4 bg-slate-50/80 hover:bg-white p-4 rounded-2xl border border-slate-100 hover:border-[#3B7BF6] hover:shadow-md transition-all duration-300 group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#0284c7] group-hover:bg-[#0284c7] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-[#3B7BF6]/5 text-[#3B7BF6] group-hover:bg-[#3B7BF6] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                     {unit.icon}
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-slate-900 group-hover:text-[#0284c7] transition-colors">
+                    <h3 className="text-sm font-black text-slate-900 group-hover:text-[#3B7BF6] transition-colors">
                       {unit.name}
                     </h3>
                     <p className="text-xs text-slate-500 mt-0.5">{unit.detail}</p>
