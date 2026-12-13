@@ -1,9 +1,11 @@
 // src/pages/Projects.jsx
 import React, { useState, useEffect, useRef } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, X, Maximize2 } from 'lucide-react';
 
-// 1. HERO IMAGE UPDATED
+// 1. HERO IMAGE
 const PROJECTS_HERO_IMAGE = '/images/library.jpg';
+// 2. DG PHOTO IMAGE
+const DG_PHOTO_IMAGE = '/images/dg-shp.jpg'; 
 
 function useReveal(options = {}) {
   const ref = useRef(null);
@@ -45,6 +47,7 @@ function Reveal({ children, delay = 0, className = '', as: Tag = 'div' }) {
 
 const Projects = () => {
   const [scrollY, setScrollY] = useState(0);
+  const [zoomedImage, setZoomedImage] = useState(null); 
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -93,8 +96,8 @@ const Projects = () => {
       description:
         'The research work involves the development of a water wheel hydropower system for generating electrical power from a moving body of water, which comprises of a water wheel turbine runner with blades or paddles, a 1:20 ratio gear system for speed increment, two 1000mm flywheel for storage and release of energy, a permanent magnet generator and other components.',
       images: [
-        'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=1200',
-        'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&q=80&w=1200',
+        '/images/waterwheel-1.jpg',
+        '/images/waterwheel-2.jpg',
       ],
       caption: 'Isometric view of the Waterwheel turbine system using CAD',
     },
@@ -106,8 +109,8 @@ const Projects = () => {
       description:
         'The research project involves the development of a typical cross-flow hydro turbine system with a permanent magnet generator for off-grid electrification. Cross flow turbine plays important role in renewable energy power generation and is capable of being used in a pico and micro hydro power generation plants, because of its low installation costs, low operational and maintenance costs. It is a reliable turbine for electrification in a rural areas and off-grid locations.',
       images: [
-        'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=1200',
-        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=1200',
+        '/images/crossflow-1.jpg',
+        '/images/crossflow-2.jpg',
       ],
       caption: 'CAD Model of Improved 5 kW Cross-flow Turbine',
     },
@@ -118,8 +121,8 @@ const Projects = () => {
       description:
         "This research work involves the development of a fuelless generator system. A fuelless generator system offers a renewable energy solution and can be used to generate electricity without the use of any fossil fuel. By harnessing the kinetic energy stored in the flywheels, this system can provide a reliable and consistent power supply. If successfully developed, it can be used for off-grid electrification. Additionally, the flywheel's ability to store energy can help stabilize the grid, store excess energy and provide backup power during outages or periods of high demand. Overall, this innovative technology has the potential to revolutionize the way we generate and distribute energy, promoting off-grid electrification and a cleaner environment.",
       images: [
-        'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=1200',
-        'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&q=80&w=1200',
+        '/images/fuelless-1.jpg',
+        '/images/fuelless-2.jpg',     
       ],
       caption: 'Diagram of the fuelless generator using CAD',
     },
@@ -182,7 +185,7 @@ const Projects = () => {
         }
       `}</style>
 
-      {/* ============= 1. HERO BANNER (Consistent Design System) ============= */}
+      {/* ============= 1. HERO BANNER ============= */}
       <section className="relative text-white py-20 px-4 text-center overflow-hidden bg-[#0B1120]">
         <div
           className="absolute inset-0 bg-cover bg-center z-0 opacity-90"
@@ -193,7 +196,6 @@ const Projects = () => {
           }}
         />
 
-        {/* Consistent 135deg Dark Slate/Midnight Gradient */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
@@ -202,7 +204,6 @@ const Projects = () => {
           }}
         />
 
-        {/* Ambient Glows matched to #3B7BF6 / #2563EB / #4B89FF */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#3B7BF6]/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
         <div className="absolute bottom-4 right-10 w-60 h-60 bg-[#2563EB]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
         <div className="absolute top-8 left-10 w-48 h-48 bg-[#4B89FF]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
@@ -214,8 +215,6 @@ const Projects = () => {
             opacity: Math.max(0.2, 1 - scrollY / 500),
           }}
         >
-          {/* Badge removed */}
-
           <p className="text-[#93C5FD] font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             Completed And Ongoing Initiatives
           </p>
@@ -256,16 +255,25 @@ const Projects = () => {
       <section className="max-w-6xl mx-auto px-4 mb-16">
         <Reveal>
           <div className="bg-white p-4 sm:p-5 rounded-3xl shadow-xl shadow-slate-100 border border-slate-100">
-            <div className="w-full h-[360px] sm:h-[440px] md:h-[500px] rounded-2xl overflow-hidden relative group bg-slate-900">
+            <div 
+              className="w-full h-[400px] sm:h-[500px] md:h-[550px] rounded-2xl overflow-hidden relative group bg-white cursor-pointer"
+              onClick={() => setZoomedImage(DG_PHOTO_IMAGE)}
+            >
               <img
-                src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&q=80&w=1600"
+                src={DG_PHOTO_IMAGE}
                 alt="DG ECN at the Centre's SHP station"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent"></div>
-              <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6">
-                <div className="bg-slate-950/75 border border-[#3B7BF6]/30 inline-block px-4 py-2.5 rounded-xl backdrop-blur-md shadow-lg">
-                  <p className="text-white font-bold text-xs sm:text-sm md:text-base">
+              
+              {/* Hover Icon */}
+              <div className="absolute top-4 right-4 w-10 h-10 bg-slate-900/60 rounded-xl border border-white/20 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <Maximize2 size={18} />
+              </div>
+              
+              {/* Shrunken Caption Box - Centered and fits the image width */}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none flex justify-center w-full px-4 sm:px-6">
+                <div className="bg-slate-950/85 border border-[#3B7BF6]/40 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg backdrop-blur-md shadow-md w-fit max-w-[95%]">
+                  <p className="text-white font-bold text-[10px] sm:text-xs md:text-sm leading-tight text-center">
                     The DG ECN, Dr. Mustapha Abdullahi at the Centre&apos;s SHP station at the University Dam
                   </p>
                 </div>
@@ -339,23 +347,30 @@ const Projects = () => {
             <Reveal key={project.id} delay={index * 90}>
               <div className="bg-white rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 hover:border-[#3B7BF6] hover-lift transition-all duration-300 overflow-hidden">
                 {/* Images Row */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-3 bg-slate-100/80">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 sm:p-6 bg-white">
                   {project.images.map((img, idx) => (
                     <div
-                      key={img}
-                      className="h-64 md:h-72 bg-white rounded-2xl overflow-hidden relative group"
+                      key={idx}
+                      onClick={() => setZoomedImage(img)}
+                      className={`${
+                        project.images.length === 1 ? 'md:col-span-2 h-[350px] md:h-[500px]' : 'h-[300px] md:h-[400px]'
+                      } bg-white border border-slate-200 rounded-2xl overflow-hidden relative group p-4 cursor-pointer`}
                     >
                       <img
                         src={img}
                         alt={`${project.title} view ${idx + 1}`}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-700"
                       />
+                      {/* Hover Icon */}
+                      <div className="absolute top-4 right-4 w-8 h-8 bg-slate-900/50 rounded-lg border border-white/20 backdrop-blur-sm flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <Maximize2 size={14} />
+                      </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="text-center py-2.5 px-4 bg-slate-50 border-y border-slate-100">
+                <div className="text-center py-2.5 px-4 bg-white border-y border-slate-100">
                   <p className="text-xs text-slate-500 italic font-medium">{project.caption}</p>
                 </div>
 
@@ -382,6 +397,27 @@ const Projects = () => {
           ))}
         </div>
       </section>
+
+      {/* --- IMAGE ZOOM MODAL --- */}
+      {zoomedImage && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 sm:p-8 animate-[fadeInUp_0.3s_ease-out]"
+          onClick={() => setZoomedImage(null)}
+        >
+          <button 
+            className="absolute top-6 right-6 text-white hover:text-red-400 bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors cursor-pointer z-10"
+            onClick={() => setZoomedImage(null)}
+          >
+            <X size={32} />
+          </button>
+          <img 
+            src={zoomedImage} 
+            alt="Zoomed View" 
+            className="max-w-full max-h-full object-contain rounded-xl shadow-2xl"
+            onClick={(e) => e.stopPropagation()} 
+          />
+        </div>
+      )}
     </div>
   );
 };

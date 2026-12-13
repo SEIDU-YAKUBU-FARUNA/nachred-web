@@ -1,9 +1,48 @@
 // src/pages/Patents.jsx
 import React, { useState, useEffect, useRef } from 'react';
-import { Award, CheckCircle2, Cog, Users } from 'lucide-react';
+import { Award, CheckCircle2, Cog, Users, Maximize2, X } from 'lucide-react';
 
 // 1. HERO IMAGE UPDATED TO LIBRARY
 const PATENTS_HERO_IMAGE = '/images/library.jpg';
+
+// 2. EQUIPMENT IMAGES (Save these in your public/images folder)
+const EQUIPMENT_GALLERY = [
+  {
+    id: 1,
+    title: 'Indigenously Fabricated Double Stage Savonius Hydrokinetic Turbine',
+    image: '/images/savonius.jpg',
+  },
+  {
+    id: 2,
+    title: 'Indigenously casted Pelton wheel turbine Split cups',
+    image: '/images/pelton-split.jpg',
+  },
+  {
+    id: 3,
+    title: '5kW Indigenously Fabricated Crossflow Turbine system',
+    image: '/images/crossflow.jpg',
+  },
+  {
+    id: 4,
+    title: 'Pelton Wheel Turbine system',
+    image: '/images/pelton.jpg',
+  },
+  {
+    id: 5,
+    title: 'The Small Hydropower Station at UNILORIN Dam',
+    image: '/images/unilorin-shp.jpg',
+  },
+  {
+    id: 6,
+    title: 'NACHRED Indigenously Fabricated Archimedes Screw Turbine',
+    image: '/images/archimedes.jpg',
+  },
+  {
+    id: 7,
+    title: 'NACHRED Pumped Storage Hydropower Demonstration Set-up',
+    image: '/images/pumped-storage.jpg',
+  },
+];
 
 function useReveal(options = {}) {
   const ref = useRef(null);
@@ -45,6 +84,7 @@ function Reveal({ children, delay = 0, className = '', as: Tag = 'div' }) {
 
 const Patents = () => {
   const [scrollY, setScrollY] = useState(0);
+  const [zoomedImage, setZoomedImage] = useState(null); // State for magnifying images
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -151,7 +191,7 @@ const Patents = () => {
         }
       `}</style>
 
-      {/* ============= 1. HERO BANNER (Consistent Design System) ============= */}
+      {/* ============= 1. HERO BANNER ============= */}
       <section className="relative text-white py-20 px-4 text-center overflow-hidden bg-[#0B1120]">
         <div
           className="absolute inset-0 bg-cover bg-center z-0 opacity-90"
@@ -162,7 +202,6 @@ const Patents = () => {
           }}
         />
 
-        {/* Consistent 135deg Dark Slate/Midnight Gradient */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
@@ -171,7 +210,6 @@ const Patents = () => {
           }}
         />
 
-        {/* Ambient Glows matched to #3B7BF6 / #2563EB / #4B89FF */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#3B7BF6]/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
         <div className="absolute bottom-4 right-10 w-60 h-60 bg-[#2563EB]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
         <div className="absolute top-8 left-10 w-48 h-48 bg-[#4B89FF]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
@@ -183,8 +221,6 @@ const Patents = () => {
             opacity: Math.max(0.2, 1 - scrollY / 500),
           }}
         >
-          {/* Badge removed as requested */}
-
           <p className="text-[#93C5FD] font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             Technical Advancements &amp; Intellectual Property
           </p>
@@ -263,16 +299,13 @@ const Patents = () => {
           {patentsData.map((patent, index) => (
             <Reveal key={patent.id} delay={index * 75}>
               <div className="bg-white rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 hover:border-[#3B7BF6] hover-lift transition-all duration-300 relative overflow-hidden group">
-                {/* Left Accent Border */}
                 <div className="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-[#3B7BF6] to-[#0B1120]"></div>
 
                 <div className="p-6 sm:p-8 pl-8 sm:pl-10 flex flex-col md:flex-row gap-6 items-start md:items-center">
-                  {/* Badge */}
                   <div className="w-16 h-16 bg-[#3B7BF6]/5 border border-[#3B7BF6]/10 text-[#3B7BF6] rounded-2xl flex items-center justify-center shrink-0 group-hover:bg-[#3B7BF6] group-hover:text-white group-hover:rotate-6 transition-all duration-300 shadow-sm">
                     <Award size={28} />
                   </div>
 
-                  {/* Content */}
                   <div className="flex-grow min-w-0">
                     <div className="flex flex-wrap items-center gap-3 mb-2.5">
                       <span className="bg-[#0B1120] text-[#4B89FF] text-[10px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
@@ -287,7 +320,6 @@ const Patents = () => {
                   </div>
                 </div>
 
-                {/* Footer */}
                 <div className="bg-slate-50/90 px-6 sm:px-10 py-3.5 border-t border-slate-100 text-xs text-slate-500 font-semibold">
                   National Centre for Hydropower Research and Development, Energy Commission of Nigeria
                 </div>
@@ -298,7 +330,7 @@ const Patents = () => {
       </section>
 
       {/* ============= 5. TURBINE DESIGNS & CAPACITY BUILDING SECTION ============= */}
-      <section className="max-w-6xl mx-auto px-4">
+      <section className="max-w-6xl mx-auto px-4 mb-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Turbines Designed */}
           <Reveal delay={60}>
@@ -368,6 +400,77 @@ const Patents = () => {
           </Reveal>
         </div>
       </section>
+
+      {/* ============= 6. NACHRED EQUIPMENT/MACHINES GALLERY ============= */}
+      <section className="max-w-6xl mx-auto px-4">
+        <Reveal>
+          <div className="mb-10 text-center">
+            <span className="text-xs font-bold text-[#3B7BF6] uppercase tracking-widest bg-[#3B7BF6]/5 px-3 py-1 rounded-full border border-[#3B7BF6]/10 inline-block mb-3">
+              Indigenous Engineering
+            </span>
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight mb-2">
+              NACHRED Equipment &amp; <span className="text-[#3B7BF6]">Machines</span>
+            </h2>
+            <p className="text-sm text-slate-500 max-w-2xl mx-auto">
+              Explore the locally fabricated turbines, generators, and hydropower setups engineered by our research team. Click any image to magnify.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {EQUIPMENT_GALLERY.map((item, index) => (
+            <Reveal key={item.id} delay={index * 80}>
+              <div 
+                className="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden hover:shadow-2xl hover:border-[#3B7BF6] transition-all duration-300 group cursor-pointer flex flex-col"
+                onClick={() => setZoomedImage(item.image)}
+              >
+                {/* Image Container - object-contain ensures full image is seen */}
+                <div className="w-full h-72 sm:h-80 bg-slate-50 relative p-4 flex items-center justify-center overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                  
+                  {/* Hover Magnify Icon */}
+                  <div className="absolute top-4 right-4 w-9 h-9 bg-slate-900/60 rounded-xl border border-white/20 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <Maximize2 size={16} />
+                  </div>
+                </div>
+
+                {/* Title Bar */}
+                <div className="bg-[#3B7BF6] text-white text-center py-3.5 px-4 mt-auto">
+                  <p className="font-black text-xs sm:text-sm uppercase tracking-wide">
+                    {item.title}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* --- IMAGE ZOOM MODAL --- */}
+      {zoomedImage && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 sm:p-8 animate-[fadeInUp_0.3s_ease-out]"
+          onClick={() => setZoomedImage(null)}
+        >
+          <button 
+            className="absolute top-6 right-6 text-white hover:text-red-400 bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors cursor-pointer z-10"
+            onClick={() => setZoomedImage(null)}
+          >
+            <X size={32} />
+          </button>
+          <img 
+            src={zoomedImage} 
+            alt="Zoomed View" 
+            className="max-w-full max-h-full object-contain rounded-xl shadow-2xl"
+            onClick={(e) => e.stopPropagation()} 
+          />
+        </div>
+      )}
     </div>
   );
 };
