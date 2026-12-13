@@ -17,8 +17,8 @@ import {
   Droplets,
 } from 'lucide-react';
 
-const DEPARTMENTS_HERO_IMAGE =
-  'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=1920';
+// 1. HERO IMAGE UPDATED TO LOCAL DAM IMAGE
+const DEPARTMENTS_HERO_IMAGE = '/images/hero-dam.jpg';
 
 function useReveal(options = {}) {
   const ref = useRef(null);
@@ -246,10 +246,7 @@ const Departments = () => {
             opacity: Math.max(0.2, 1 - scrollY / 500),
           }}
         >
-          <div className="inline-flex items-center gap-2 bg-[#0B1120]/75 border border-[#93C5FD]/35 px-4 py-1 rounded-full text-xs font-semibold tracking-wider text-[#93C5FD] mb-3 backdrop-blur-md shadow-md animate-bounce-in">
-            <span className="w-2 h-2 rounded-full bg-[#93C5FD] animate-pulse"></span>
-            Organisational Structure &bull; ECN &amp; UNILORIN
-          </div>
+          {/* Badge removed as requested */}
 
           <p className="text-[#93C5FD] font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             Research Divisions &amp; Support Units Driving NACHRED

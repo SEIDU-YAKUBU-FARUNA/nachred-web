@@ -3,8 +3,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, ArrowRight } from 'lucide-react';
 
-const HERO_IMAGE =
-  'https://images.pexels.com/photos/27623570/pexels-photo-27623570.jpeg?auto=compress&cs=tinysrgb&w=1920';
+// 1. HERO IMAGE UPDATED
+const CONTACT_HERO_IMAGE = '/images/hero-2.jpg';
 
 function useReveal(options = {}) {
   const ref = useRef(null);
@@ -116,7 +116,7 @@ const Contact = ({ setTab }) => {
   ];
 
   return (
-    <div className="bg-slate-50 min-h-screen text-slate-800 font-sans selection:bg-sky-500 selection:text-white pb-24 overflow-x-hidden">
+    <div className="bg-white min-h-screen text-slate-800 font-sans selection:bg-[#3B7BF6] selection:text-white pb-24 overflow-x-hidden">
       <style>{`
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(24px); }
@@ -130,41 +130,42 @@ const Contact = ({ setTab }) => {
           0%, 100% { opacity: 0.4; transform: scale(1); }
           50% { opacity: 0.85; transform: scale(1.12); }
         }
-        @keyframes bounceIn {
-          0% { opacity: 0; transform: scale(0.88); }
-          60% { opacity: 1; transform: scale(1.03); }
-          100% { opacity: 1; transform: scale(1); }
-        }
         .animate-float { animation: floatY 4.5s ease-in-out infinite; }
         .animate-float-slow { animation: floatY 6.5s ease-in-out infinite; }
         .animate-pulse-glow { animation: pulseGlow 3.8s ease-in-out infinite; }
-        .animate-bounce-in { animation: bounceIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+        .hover-lift {
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .hover-lift:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 20px 40px -18px rgba(59, 123, 246, 0.3);
+        }
       `}</style>
 
-      {/* ============= 1. SUB-HERO BANNER ============= */}
-      <section className="relative text-white py-12 md:py-14 px-4 text-center overflow-hidden bg-slate-900">
+      {/* ============= 1. HERO BANNER (Consistent Design System) ============= */}
+      <section className="relative text-white py-20 px-4 text-center overflow-hidden bg-[#0B1120]">
         <div
           className="absolute inset-0 bg-cover bg-center z-0 opacity-90"
           style={{
-            backgroundImage: `url("${HERO_IMAGE}")`,
+            backgroundImage: `url("${CONTACT_HERO_IMAGE}")`,
             transform: `scale(1.06) translateY(${scrollY * 0.08}px)`,
             transition: 'transform 0.2s ease-out',
           }}
         />
 
-        {/* Slate & Sky Scrim */}
+        {/* Consistent 135deg Dark Slate/Midnight Gradient */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 50% 25%, rgba(2, 132, 199, 0.24), transparent 65%), linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(12, 74, 110, 0.48) 55%, rgba(15, 23, 42, 0.64) 100%)',
+              'linear-gradient(135deg, rgba(11, 17, 32, 0.88) 0%, rgba(15, 23, 42, 0.74) 50%, rgba(11, 17, 32, 0.92) 100%)',
           }}
         />
 
-        {/* Ambient Blue Orbs */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-sky-400/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
-        <div className="absolute bottom-4 right-10 w-60 h-60 bg-blue-300/10 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
-        <div className="absolute top-8 left-10 w-48 h-48 bg-sky-200/10 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
+        {/* Ambient Glows matched to #3B7BF6 / #2563EB / #4B89FF */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#3B7BF6]/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
+        <div className="absolute bottom-4 right-10 w-60 h-60 bg-[#2563EB]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
+        <div className="absolute top-8 left-10 w-48 h-48 bg-[#4B89FF]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
 
         <div
           className="max-w-4xl mx-auto relative z-20"
@@ -173,17 +174,14 @@ const Contact = ({ setTab }) => {
             opacity: Math.max(0.2, 1 - scrollY / 500),
           }}
         >
-          <div className="inline-flex items-center gap-2 bg-slate-900/75 border border-sky-300/35 px-4 py-1 rounded-full text-xs font-semibold tracking-wider text-sky-200 mb-3 backdrop-blur-md shadow-md animate-bounce-in">
-            <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
-            Official Research Centre &bull; ECN &amp; UNILORIN
-          </div>
+          {/* Badge removed */}
 
-          <p className="text-sky-200/95 font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
+          <p className="text-[#93C5FD] font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             Get In Touch With NACHRED
           </p>
 
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-black mb-3 tracking-tight leading-[1.15] text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.9s_ease-out_0.25s_both]">
-            Contact <span className="text-sky-300 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">Us</span>
+            Contact <span className="text-[#4B89FF] drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">Us</span>
           </h1>
 
           <p className="text-sm md:text-base text-slate-100 max-w-2xl mx-auto leading-relaxed font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] animate-[fadeInUp_1s_ease-out_0.4s_both]">
@@ -195,13 +193,13 @@ const Contact = ({ setTab }) => {
       {/* ============= 2. FLOATING CONTACT BAR ============= */}
       <section className="max-w-6xl mx-auto px-4 -mt-6 relative z-20 mb-14">
         <Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-900/95 border border-slate-800/80 p-4 rounded-3xl shadow-2xl backdrop-blur-xl text-white">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#0B1120]/95 border border-slate-800/80 p-4 rounded-3xl shadow-2xl backdrop-blur-xl text-white">
             {contactHighlights.map((item) => (
               <div
                 key={item.label}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800/90 hover:border-sky-500/40 hover:-translate-y-1 transition-all duration-300 group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800/90 hover:border-[#3B7BF6]/40 hover:-translate-y-1 transition-all duration-300 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                <div className="w-10 h-10 rounded-xl bg-[#3B7BF6]/10 border border-[#3B7BF6]/20 flex items-center justify-center text-[#4B89FF] shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                   {item.icon}
                 </div>
                 <div className="min-w-0">
@@ -223,12 +221,12 @@ const Contact = ({ setTab }) => {
               <div className="lg:col-span-5 bg-slate-50/90 rounded-2xl p-6 sm:p-7 border border-slate-200/80 space-y-6">
                 <div>
                   <div className="flex items-center gap-2.5 mb-2">
-                    <span className="w-1 h-5 rounded-full bg-[#0284c7]"></span>
+                    <span className="w-1 h-5 rounded-full bg-[#3B7BF6]"></span>
                     <span className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
                       Official Channels
                     </span>
                   </div>
-                  <h2 className="text-xl font-black text-[#0369a1] tracking-tight">
+                  <h2 className="text-xl font-black text-[#3B7BF6] tracking-tight">
                     Reach NACHRED
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
@@ -238,7 +236,7 @@ const Contact = ({ setTab }) => {
 
                 <div className="space-y-4 pt-1">
                   <div className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-sky-100 text-[#0284c7] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#3B7BF6]/5 text-[#3B7BF6] flex items-center justify-center shrink-0 mt-0.5">
                       <MapPin size={17} />
                     </div>
                     <div>
@@ -252,7 +250,7 @@ const Contact = ({ setTab }) => {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-sky-100 text-[#0284c7] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#3B7BF6]/5 text-[#3B7BF6] flex items-center justify-center shrink-0 mt-0.5">
                       <Phone size={17} />
                     </div>
                     <div>
@@ -266,7 +264,7 @@ const Contact = ({ setTab }) => {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-sky-100 text-[#0284c7] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#3B7BF6]/5 text-[#3B7BF6] flex items-center justify-center shrink-0 mt-0.5">
                       <Mail size={17} />
                     </div>
                     <div className="min-w-0">
@@ -283,10 +281,10 @@ const Contact = ({ setTab }) => {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-sky-50 border border-sky-200/80 p-4 flex items-start gap-3">
-                  <Clock size={17} className="text-[#0284c7] shrink-0 mt-0.5" />
+                <div className="rounded-xl bg-[#3B7BF6]/5 border border-[#3B7BF6]/20 p-4 flex items-start gap-3">
+                  <Clock size={17} className="text-[#3B7BF6] shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-[#0369a1]">
+                    <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-[#3B7BF6]">
                       Office Hours
                     </h3>
                     <p className="text-xs text-slate-700 mt-0.5 leading-relaxed">
@@ -299,17 +297,17 @@ const Contact = ({ setTab }) => {
               {/* Right Column: Centered Heading + Form Fields */}
               <div className="lg:col-span-7">
                 <div className="text-center mb-6">
-                  <span className="text-xs font-bold text-sky-600 uppercase tracking-widest bg-sky-50 px-3.5 py-1 rounded-full border border-sky-100 inline-block mb-2.5">
+                  <span className="text-xs font-bold text-[#3B7BF6] uppercase tracking-widest bg-[#3B7BF6]/5 px-3.5 py-1 rounded-full border border-[#3B7BF6]/10 inline-block mb-2.5">
                     Send An Inquiry
                   </span>
                   <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                    Send Us A <span className="text-[#0284c7]">Message</span>
+                    Send Us A <span className="text-[#3B7BF6]">Message</span>
                   </h2>
                 </div>
 
                 {submitted && (
-                  <div className="mb-5 p-4 rounded-xl bg-sky-50 border border-sky-200 text-[#0369a1] flex items-center gap-3 text-sm font-medium">
-                    <CheckCircle2 size={19} className="text-[#0284c7] shrink-0" />
+                  <div className="mb-5 p-4 rounded-xl bg-[#3B7BF6]/5 border border-[#3B7BF6]/20 text-[#3B7BF6] flex items-center gap-3 text-sm font-medium">
+                    <CheckCircle2 size={19} className="text-[#4B89FF] shrink-0" />
                     <span>Thank you! Your message has been prepared for the NACHRED secretariat.</span>
                   </div>
                 )}
@@ -330,7 +328,7 @@ const Contact = ({ setTab }) => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Enter your full name"
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#3B7BF6] focus:ring-2 focus:ring-[#3B7BF6]/20 transition-all"
                     />
                   </div>
 
@@ -349,7 +347,7 @@ const Contact = ({ setTab }) => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="you@example.com"
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#3B7BF6] focus:ring-2 focus:ring-[#3B7BF6]/20 transition-all"
                     />
                   </div>
 
@@ -368,7 +366,7 @@ const Contact = ({ setTab }) => {
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="Research collaboration, training, or general inquiry"
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-sky-500/20 transition-all"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#3B7BF6] focus:ring-2 focus:ring-[#3B7BF6]/20 transition-all"
                     />
                   </div>
 
@@ -387,7 +385,7 @@ const Contact = ({ setTab }) => {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Write your message here..."
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-2 focus:ring-sky-500/20 transition-all resize-y"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#3B7BF6] focus:ring-2 focus:ring-[#3B7BF6]/20 transition-all resize-y"
                     />
                   </div>
                 </form>
@@ -398,7 +396,7 @@ const Contact = ({ setTab }) => {
                 <button
                   type="submit"
                   form="nachred-contact-form"
-                  className="w-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-md shadow-sky-900/15 hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-[#3B7BF6] hover:bg-[#2563EB] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-md shadow-[#3B7BF6]/20 hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Send Message</span>
                   <Send size={14} />
@@ -413,27 +411,27 @@ const Contact = ({ setTab }) => {
       <section className="max-w-6xl mx-auto px-4 pt-6">
         <Reveal delay={120}>
           <div
-            className="relative rounded-3xl p-8 sm:p-12 md:p-14 text-center text-white overflow-hidden shadow-2xl border border-sky-400/20"
+            className="relative rounded-3xl p-8 sm:p-12 md:p-14 text-center text-white overflow-hidden shadow-2xl border border-[#3B7BF6]/20"
             style={{
               backgroundImage:
-                'radial-gradient(circle at 50% 15%, rgba(2, 132, 199, 0.35), transparent 60%), linear-gradient(135deg, #082f49 0%, #0c4a6e 55%, #0f172a 100%)',
+                'radial-gradient(circle at 50% 15%, rgba(59, 123, 246, 0.35), transparent 60%), linear-gradient(135deg, #0B1120 0%, #0f172a 55%, #1e293b 100%)',
             }}
           >
             {/* Subtle decorative rings */}
-            <div className="hidden sm:block absolute -top-10 -left-10 w-36 h-36 rounded-full border border-sky-300/15 pointer-events-none"></div>
-            <div className="hidden sm:block absolute -bottom-12 -right-12 w-44 h-44 rounded-full border border-sky-300/15 pointer-events-none"></div>
+            <div className="hidden sm:block absolute -top-10 -left-10 w-36 h-36 rounded-full border border-[#3B7BF6]/15 pointer-events-none"></div>
+            <div className="hidden sm:block absolute -bottom-12 -right-12 w-44 h-44 rounded-full border border-[#3B7BF6]/15 pointer-events-none"></div>
 
             <div className="relative z-10 max-w-2xl mx-auto">
-              <div className="inline-flex items-center gap-2 bg-slate-950/55 border border-sky-300/30 px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-sky-200 mb-5 backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 bg-slate-950/55 border border-[#93C5FD]/30 px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#93C5FD] mb-5 backdrop-blur-sm">
                 <span>⚡</span>
                 <span>Collaborative Synergy</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight mb-4">
-                Partner With <span className="text-sky-300">NACHRED</span>
+                Partner With <span className="text-[#4B89FF]">NACHRED</span>
               </h2>
 
-              <p className="text-xs sm:text-sm md:text-base text-sky-100/90 leading-relaxed mb-8">
+              <p className="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed mb-8">
                 We collaborate with energy agencies, academic institutions, government bodies, and engineering innovators to advance hydropower research, small hydro pilots, turbine development, and sustainable water-energy solutions in Nigeria.
               </p>
 
@@ -441,17 +439,17 @@ const Contact = ({ setTab }) => {
                 <Link
                   to="/research"
                   onClick={() => handleNavigate('research')}
-                  className="inline-flex items-center gap-2 bg-[#0284c7] hover:bg-sky-500 text-white font-bold px-6 py-3.5 rounded-xl uppercase tracking-wider transition-all duration-300 shadow-lg hover:-translate-y-0.5 cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#3B7BF6] hover:bg-[#2563EB] text-white font-bold px-6 py-3.5 rounded-xl uppercase tracking-wider transition-all duration-300 shadow-lg hover:-translate-y-0.5 cursor-pointer"
                 >
                   <span>Explore Research &amp; Collaboration</span>
                   <ArrowRight size={15} />
                 </Link>
 
-                <span className="text-sky-200/90">
+                <span className="text-slate-300">
                   or email us directly at{' '}
                   <a
                     href="mailto:director.nachred@unilorin.edu.ng"
-                    className="font-bold text-sky-300 underline underline-offset-4 hover:text-white transition-colors"
+                    className="font-bold text-[#4B89FF] underline underline-offset-4 hover:text-white transition-colors"
                   >
                     director.nachred@unilorin.edu.ng
                   </a>

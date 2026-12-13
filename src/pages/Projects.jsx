@@ -2,8 +2,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 
-const HERO_IMAGE =
-  'https://images.pexels.com/photos/27623570/pexels-photo-27623570.jpeg?auto=compress&cs=tinysrgb&w=1920';
+// 1. HERO IMAGE UPDATED
+const PROJECTS_HERO_IMAGE = '/images/library.jpg';
 
 function useReveal(options = {}) {
   const ref = useRef(null);
@@ -156,7 +156,7 @@ const Projects = () => {
   ];
 
   return (
-    <div className="bg-slate-50 min-h-screen text-slate-800 font-sans selection:bg-sky-500 selection:text-white pb-24 overflow-x-hidden">
+    <div className="bg-white min-h-screen text-slate-800 font-sans selection:bg-[#3B7BF6] selection:text-white pb-24 overflow-x-hidden">
       <style>{`
         @keyframes fadeInUp {
           from { opacity: 0; transform: translateY(24px); }
@@ -170,48 +170,42 @@ const Projects = () => {
           0%, 100% { opacity: 0.4; transform: scale(1); }
           50% { opacity: 0.85; transform: scale(1.12); }
         }
-        @keyframes bounceIn {
-          0% { opacity: 0; transform: scale(0.88); }
-          60% { opacity: 1; transform: scale(1.03); }
-          100% { opacity: 1; transform: scale(1); }
-        }
         .animate-float { animation: floatY 4.5s ease-in-out infinite; }
         .animate-float-slow { animation: floatY 6.5s ease-in-out infinite; }
         .animate-pulse-glow { animation: pulseGlow 3.8s ease-in-out infinite; }
-        .animate-bounce-in { animation: bounceIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
         .hover-lift {
           transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
         }
         .hover-lift:hover {
           transform: translateY(-6px);
-          box-shadow: 0 20px 40px -18px rgba(3, 105, 161, 0.3);
+          box-shadow: 0 20px 40px -18px rgba(59, 123, 246, 0.3);
         }
       `}</style>
 
-      {/* ============= 1. SUB-HERO BANNER ============= */}
-      <section className="relative text-white py-12 md:py-14 px-4 text-center overflow-hidden bg-slate-900">
+      {/* ============= 1. HERO BANNER (Consistent Design System) ============= */}
+      <section className="relative text-white py-20 px-4 text-center overflow-hidden bg-[#0B1120]">
         <div
           className="absolute inset-0 bg-cover bg-center z-0 opacity-90"
           style={{
-            backgroundImage: `url("${HERO_IMAGE}")`,
+            backgroundImage: `url("${PROJECTS_HERO_IMAGE}")`,
             transform: `scale(1.06) translateY(${scrollY * 0.08}px)`,
             transition: 'transform 0.2s ease-out',
           }}
         />
 
-        {/* Slate & Sky Scrim */}
+        {/* Consistent 135deg Dark Slate/Midnight Gradient */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 50% 25%, rgba(2, 132, 199, 0.24), transparent 65%), linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(12, 74, 110, 0.48) 55%, rgba(15, 23, 42, 0.64) 100%)',
+              'linear-gradient(135deg, rgba(11, 17, 32, 0.88) 0%, rgba(15, 23, 42, 0.74) 50%, rgba(11, 17, 32, 0.92) 100%)',
           }}
         />
 
-        {/* Ambient Blue Orbs */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-sky-400/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
-        <div className="absolute bottom-4 right-10 w-60 h-60 bg-blue-300/10 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
-        <div className="absolute top-8 left-10 w-48 h-48 bg-sky-200/10 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
+        {/* Ambient Glows matched to #3B7BF6 / #2563EB / #4B89FF */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#3B7BF6]/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
+        <div className="absolute bottom-4 right-10 w-60 h-60 bg-[#2563EB]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
+        <div className="absolute top-8 left-10 w-48 h-48 bg-[#4B89FF]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
 
         <div
           className="max-w-4xl mx-auto relative z-20"
@@ -220,17 +214,14 @@ const Projects = () => {
             opacity: Math.max(0.2, 1 - scrollY / 500),
           }}
         >
-          <div className="inline-flex items-center gap-2 bg-slate-900/75 border border-sky-300/35 px-4 py-1 rounded-full text-xs font-semibold tracking-wider text-sky-200 mb-3 backdrop-blur-md shadow-md animate-bounce-in">
-            <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
-            Official Research Centre &bull; ECN &amp; UNILORIN
-          </div>
+          {/* Badge removed */}
 
-          <p className="text-sky-200/95 font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
+          <p className="text-[#93C5FD] font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             Completed And Ongoing Initiatives
           </p>
 
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-black mb-3 tracking-tight leading-[1.15] text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.9s_ease-out_0.25s_both]">
-            Research <span className="text-sky-300 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">Projects</span>
+            Research <span className="text-[#4B89FF] drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">Projects</span>
           </h1>
 
           <p className="text-sm md:text-base text-slate-100 max-w-2xl mx-auto leading-relaxed font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] animate-[fadeInUp_1s_ease-out_0.4s_both]">
@@ -242,13 +233,13 @@ const Projects = () => {
       {/* ============= 2. FLOATING METRICS BAR ============= */}
       <section className="max-w-6xl mx-auto px-4 -mt-6 relative z-20 mb-14">
         <Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-900/95 border border-slate-800/80 p-4 rounded-3xl shadow-2xl backdrop-blur-xl text-white">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-[#0B1120]/95 border border-slate-800/80 p-4 rounded-3xl shadow-2xl backdrop-blur-xl text-white">
             {projectMetrics.map((metric) => (
               <div
                 key={metric.label}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800/90 hover:border-sky-500/40 hover:-translate-y-1 transition-all duration-300 group"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800/90 hover:border-[#3B7BF6]/40 hover:-translate-y-1 transition-all duration-300 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                <div className="w-10 h-10 rounded-xl bg-[#3B7BF6]/10 border border-[#3B7BF6]/20 flex items-center justify-center text-[#4B89FF] shrink-0 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                   {metric.icon}
                 </div>
                 <div>
@@ -273,7 +264,7 @@ const Projects = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent"></div>
               <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6">
-                <div className="bg-slate-950/75 border border-sky-300/30 inline-block px-4 py-2.5 rounded-xl backdrop-blur-md shadow-lg">
+                <div className="bg-slate-950/75 border border-[#3B7BF6]/30 inline-block px-4 py-2.5 rounded-xl backdrop-blur-md shadow-lg">
                   <p className="text-white font-bold text-xs sm:text-sm md:text-base">
                     The DG ECN, Dr. Mustapha Abdullahi at the Centre&apos;s SHP station at the University Dam
                   </p>
@@ -288,13 +279,13 @@ const Projects = () => {
       <section className="max-w-6xl mx-auto px-4 mb-16">
         <Reveal>
           <div className="mb-8">
-            <span className="text-xs font-bold text-sky-600 uppercase tracking-widest bg-sky-50 px-3 py-1 rounded-full border border-sky-100 inline-block mb-3">
+            <span className="text-xs font-bold text-[#3B7BF6] uppercase tracking-widest bg-[#3B7BF6]/5 px-3 py-1 rounded-full border border-[#3B7BF6]/10 inline-block mb-3">
               Completed Portfolio ({completedProjects.length})
             </span>
             <div className="flex items-center gap-4">
-              <div className="w-1.5 h-7 bg-[#0284c7] rounded-full"></div>
+              <div className="w-1.5 h-7 bg-[#3B7BF6] rounded-full"></div>
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                Completed Research <span className="text-[#0284c7]">Projects</span>
+                Completed Research <span className="text-[#3B7BF6]">Projects</span>
               </h2>
               <div className="h-px bg-slate-200 flex-grow hidden sm:block"></div>
             </div>
@@ -307,11 +298,11 @@ const Projects = () => {
               {completedProjects.map((project, index) => (
                 <div
                   key={project}
-                  className="flex items-start gap-3.5 p-3 rounded-2xl hover:bg-sky-50/60 transition-colors duration-200 group"
+                  className="flex items-start gap-3.5 p-3 rounded-2xl hover:bg-[#3B7BF6]/5 transition-colors duration-200 group"
                 >
                   <CheckCircle2
                     size={18}
-                    className="text-[#0284c7] shrink-0 mt-0.5 group-hover:scale-110 transition-transform"
+                    className="text-[#3B7BF6] shrink-0 mt-0.5 group-hover:scale-110 transition-transform"
                   />
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed group-hover:text-slate-900 transition-colors">
                     <span className="font-bold text-slate-400 mr-1.5">
@@ -330,13 +321,13 @@ const Projects = () => {
       <section className="max-w-6xl mx-auto px-4">
         <Reveal>
           <div className="mb-8">
-            <span className="text-xs font-bold text-sky-600 uppercase tracking-widest bg-sky-50 px-3 py-1 rounded-full border border-sky-100 inline-block mb-3">
+            <span className="text-xs font-bold text-[#3B7BF6] uppercase tracking-widest bg-[#3B7BF6]/5 px-3 py-1 rounded-full border border-[#3B7BF6]/10 inline-block mb-3">
               Active Innovation &amp; Prototypes
             </span>
             <div className="flex items-center gap-4">
-              <div className="w-1.5 h-7 bg-[#0369a1] rounded-full"></div>
+              <div className="w-1.5 h-7 bg-[#3B7BF6] rounded-full"></div>
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                On-Going Research <span className="text-[#0284c7]">Projects</span>
+                On-Going Research <span className="text-[#3B7BF6]">Projects</span>
               </h2>
               <div className="h-px bg-slate-200 flex-grow hidden sm:block"></div>
             </div>
@@ -346,7 +337,7 @@ const Projects = () => {
         <div className="space-y-10">
           {ongoingProjects.map((project, index) => (
             <Reveal key={project.id} delay={index * 90}>
-              <div className="bg-white rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 hover:border-sky-300 hover-lift transition-all duration-300 overflow-hidden">
+              <div className="bg-white rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 hover:border-[#3B7BF6] hover-lift transition-all duration-300 overflow-hidden">
                 {/* Images Row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-3 bg-slate-100/80">
                   {project.images.map((img, idx) => (
@@ -371,13 +362,13 @@ const Projects = () => {
                 {/* Content */}
                 <div className="p-6 sm:p-8">
                   <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="bg-[#0284c7] text-white text-xs font-extrabold w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-sm">
+                    <span className="bg-[#3B7BF6] text-white text-xs font-extrabold w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-sm">
                       {project.id}
                     </span>
                     <h3 className="text-lg sm:text-xl font-black text-slate-900 leading-snug flex-grow">
                       {project.title}
                     </h3>
-                    <span className="bg-sky-50 text-[#0369a1] border border-sky-200/80 text-[10px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
+                    <span className="bg-[#3B7BF6]/5 text-[#3B7BF6] border border-[#3B7BF6]/20 text-[10px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
                       {project.status}
                     </span>
                   </div>

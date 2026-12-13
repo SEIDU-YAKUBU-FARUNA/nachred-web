@@ -89,10 +89,11 @@ const Management = () => {
   };
 
   const nachredStaffGrid = [
-    { name: 'Stella Olatoun FOLAYAN', role: 'Head of Administration', image: '/images/staff-2.jpg' },
-    { name: 'Abass BALOGUN', role: 'Head of Procurement Unit', image: '/images/staff-3.jpg' },
-    { name: 'Qosum Tokunbo JIMOH', role: 'Head of General Services', image: '/images/staff-4.jpg' },
-    { name: 'Abdulrasaq Apalando MOHAMMED', role: 'Chief Research Officer', image: '/images/staff-5.jpg' },
+    { name: 'Qosum Tokunbo JIMOH', role: 'Head of General Services', image: '/images/staff-2.jpg' },
+    { name: 'ZUBAIR SULEIMAN KAYODE', role: 'Finance Officer / Finance and Accounts', image: '/images/staff-3.jpg' },
+    { name: 'Engr. Dr LADOKUN, Laniyi L', role: 'Deputy Director/Head of Research and Training', image: '/images/staff-4.jpg' },
+    { name: 'Abdulrasaq Apalando MOHAMMED', role: 'Deputy Director and Head of Administration (Human Resources)', image: '/images/staff-5.jpg' },
+     { name: 'Engr. Dr. Balogun Abass', role: 'Head of Procurement', image: '/images/staff-6.jpg' },
   ];
 
   return (
@@ -223,7 +224,7 @@ const Management = () => {
           <Reveal>
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-2 uppercase tracking-wider">
-                NACHRED Team
+                MANAGEMENT TEAM
               </h2>
               <p className="text-sm text-slate-500 max-w-2xl mx-auto">
                 Heads of units, secretaries, and officers driving NACHRED&apos;s day-to-day operations and research. Click on any image to zoom.
