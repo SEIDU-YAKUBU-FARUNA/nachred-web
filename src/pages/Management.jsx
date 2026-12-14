@@ -175,11 +175,9 @@ const Management = () => {
           <Reveal>
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-2 uppercase tracking-wider">
-                Executive Team
+                INSTITUTIONAL LEADERSHIP AND OVERSIGHT
               </h2>
-              <p className="text-sm text-slate-500 max-w-2xl mx-auto">
-                Apex national and leadership authority guiding the overarching strategic vision of ECN and NACHRED. Click on any image to zoom.
-              </p>
+           
             </div>
           </Reveal>
 

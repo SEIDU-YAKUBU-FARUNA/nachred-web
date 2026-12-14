@@ -20,7 +20,7 @@ const CONTACT_BANNER_IMAGE = '/images/contact-banner.jpg';
 const ACTIVITY_IMAGES = [
   '/images/researchers1-group.jpg', // 2-Day Workshop on Small Hydropower
   '/images/unilorin-shp.jpg',       // 5 kW Cross-Flow System
-  '/images/hon-minister.jpg',       // Tech & Innovation Expo
+  '/images/hon-minister1.jpg',       // Tech & Innovation Expo
 ];
 
 function useReveal(options = {}) {
@@ -81,7 +81,7 @@ export default function Home({ setTab, news }) {
 
   const activities = [
     {
-      title: '2-Day Workshop on Indigenization (2021)',
+      title: 'Two-Day Workshop on the Indigenisation of Hydropower Technology',
       date: '23rd – 24th Nov, 2021',
       location: 'UNILORIN Auditorium',
       desc: 'A Two-Day Workshop And Exhibition On Small Hydropower Development For Off-Grid Electrification: An Indigenization Approach was organized at the University Of Ilorin Auditorium.',
@@ -117,7 +117,7 @@ export default function Home({ setTab, news }) {
     {
       id: 'ag-director',
       name: 'DR. MUSTAPHA ABDULLAHI',
-      title: 'DIRECTOR GENERAL / CHIEF EXECUTIVE OFFICER,  FNSE. CEng. MIMechE',
+      title: 'DIRECTOR GENERAL / CHIEF EXECUTIVE OFFICER, FNSE, CEng, MIMechE',
       subtitle: 'ENERGY COMMISSION OF NIGERIA',
       image: '/images/team-2.jpg',
       sizeClass: 'w-full max-w-sm',
@@ -126,20 +126,20 @@ export default function Home({ setTab, news }) {
     },
   ];
 
-  // ALL TRUSTED PARTNERS WITH LOGOS (Matching screenshot)
+  // ALL TRUSTED PARTNERS WITH LOGOS & LINKS
   const partners = [
-    { name: 'ECN', subtitle: 'Energy Commission of Nigeria', badge: 'ECN', logo: '/images/ecn-logo.png' },
-    { name: 'UNILORIN', subtitle: 'University of Ilorin', badge: 'UI', logo: '/images/University-of-Ilorin-logo-icon.png' },
-    { name: 'NCAM', subtitle: 'Agric Mechanization Centre', badge: 'NCAM', logo: '/images/NCAM.png' },
-    { name: 'LNRBDA', subtitle: 'Lower Niger Basin Authority', badge: 'LNRBDA', logo: '/images/LNRBDA.png' },
-    { name: 'N-HYPPADEC', subtitle: 'Hydro Power Areas Dev. Comm.', badge: 'HYP', logo: '/images/HYPPADEC.png' },
-    { name: 'UNIDO', subtitle: 'UN Industrial Dev. Org.', badge: 'UNIDO', logo: '/images/UNIDO.png' },
-    { name: 'NCEE', subtitle: 'Centre for Energy & Environment', badge: 'NCEE', logo: '/images/ncee-logo.png' },
-    { name: 'SERC', subtitle: 'Sokoto Energy Research Centre', badge: 'SERC', logo: '/images/serc.png' },
-    { name: 'NCEEC', subtitle: 'Energy Efficiency & Conservation', badge: 'NCEEC', logo: '/images/NCEEC.png' },
-    { name: 'NCERD', subtitle: 'Energy Research & Dev. (UNN)', badge: 'NCERD', logo: '/images/NCERD.png' },
-    { name: 'NCPRD', subtitle: 'Petroleum Research & Dev. (ATBU)', badge: 'NCPRD', logo: '/images/logo-atbu.png' },
-    { name: 'NHPA', subtitle: 'Nigeria Hydropower Assoc.', badge: 'NHPA', logo: null },
+    { name: 'ECN', subtitle: 'Energy Commission of Nigeria', badge: 'ECN', logo: '/images/ecn-logo.png', url: 'https://energy.gov.ng/' },
+    { name: 'UNILORIN', subtitle: 'University of Ilorin', badge: 'UI', logo: '/images/University-of-Ilorin-logo-icon.png', url: 'https://www.unilorin.edu.ng/' },
+    { name: 'NCAM', subtitle: 'Agric Mechanization Centre', badge: 'NCAM', logo: '/images/NCAM.png', url: 'https://ncam.gov.ng/' },
+    { name: 'LNRBDA', subtitle: 'Lower Niger Basin Authority', badge: 'LNRBDA', logo: '/images/LNRBDA.png', url: 'http://www.lnrbda.gov.ng/' },
+    { name: 'N-HYPPADEC', subtitle: 'Hydro Power Areas Dev. Comm.', badge: 'HYP', logo: '/images/HYPPADEC.png', url: 'https://www.nhyppadec.gov.ng/' },
+    { name: 'UNIDO', subtitle: 'UN Industrial Dev. Org.', badge: 'UNIDO', logo: '/images/UNIDO.png', url: 'https://www.unido.org/sub-sites/unido-worldwide/africa/offices/nigeria' },
+    { name: 'NCEE', subtitle: 'Centre for Energy & Environment', badge: 'NCEE', logo: '/images/ncee-logo.png', url: 'https://ncee.org.ng/' },
+    { name: 'SERC', subtitle: 'Sokoto Energy Research Centre', badge: 'SERC', logo: '/images/serc.png', url: 'https://serc.energy.gov.ng/pages/about/about-serc.html' },
+    { name: 'NCEEC', subtitle: 'Energy Efficiency & Conservation', badge: 'NCEEC', logo: '/images/NCEEC.png', url: 'https://nceec-gov-ng.webflow.io/' },
+    { name: 'NCERD', subtitle: 'Energy Research & Dev. (UNN)', badge: 'NCERD', logo: '/images/NCERD.png', url: 'https://energyresearch.unn.edu.ng/' },
+    { name: 'NCPRD', subtitle: 'Petroleum Research & Dev. (ATBU)', badge: 'NCPRD', logo: '/images/logo-atbu.png', url: 'https://atbu.edu.ng/directorates-and-centers/' },
+    { name: 'NHPA', subtitle: 'Nigeria Hydropower Assoc.', badge: 'NHPA', logo: null, url: 'https://nhpa.org.ng/' },
   ];
 
   const metrics = [
@@ -327,7 +327,7 @@ export default function Home({ setTab, news }) {
           </h1>
 
           <p className="text-base md:text-lg text-white mb-10 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] animate-[fadeInUp_1s_ease-out_0.4s_both]">
-            A world-Class Centre for the advancement of knowledge in hydropower technology and management under the Energy Commission of Nigeria at the University of Ilorin.
+            A world-class Centre for the advancement of knowledge in hydropower technology and management under the Energy Commission of Nigeria at the University of Ilorin.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 animate-[fadeInUp_1.1s_ease-out_0.55s_both]">
@@ -496,7 +496,7 @@ export default function Home({ setTab, news }) {
                   Historical Context
                 </span>
                 <h3 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                   BACKGROUND AND ESTABLISHMENT OF <span className="text-[#0066CC]">NACHRED</span>
+                  Background and Establishment of <span className="text-[#0066CC]">NACHRED</span>
                 </h3>
               </div>
 
@@ -527,10 +527,7 @@ export default function Home({ setTab, news }) {
       <section className="max-w-7xl mx-auto px-4 py-16">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h3 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-wider mb-3">Executive Team</h3>
-            <p className="text-sm text-slate-500 leading-relaxed">
-              Apex national and leadership authority guiding the overarching strategic vision of ECN and NACHRED.
-            </p>
+            <h3 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-wider mb-3">Institutional Leadership and Oversight</h3>
           </div>
         </Reveal>
 
@@ -586,11 +583,11 @@ export default function Home({ setTab, news }) {
               className="inline-block group"
             >
               <h3 className="text-2xl md:text-3xl font-black text-slate-900 group-hover:text-[#0066CC] transition-colors uppercase tracking-wider mb-3">
-                Recent Contribution &amp; Events
+                Activities, Events &amp; Milestones
               </h3>
             </Link>
             <p className="text-sm text-slate-500 leading-relaxed">
-              Key workshops, hydropower installations, and national exhibitions led by the Centre.
+              Highlights of NACHRED&apos;s research activities, technological developments, capacity-building programmes, collaborations and contributions to hydropower development in Nigeria.
             </p>
           </div>
         </Reveal>
@@ -640,7 +637,7 @@ export default function Home({ setTab, news }) {
                         onClick={() => handleNavigate('contributions')}
                         className="text-xs font-extrabold uppercase tracking-wider text-[#0066CC] hover:text-[#0052A3] inline-flex items-center gap-1 group/link"
                       >
-                        <span>Contributions</span>
+                        <span>Other Events and Milestones</span>
                         <span className="group-hover/link:translate-x-1 transition-transform">→</span>
                       </Link>
                     </div>
@@ -715,7 +712,7 @@ export default function Home({ setTab, news }) {
         </Reveal>
       </section>
 
-      {/* ============= 9. OUR TRUSTED PARTNERS (ALL LOGOS IN MARQUEE) ============= */}
+      {/* ============= 9. OUR TRUSTED PARTNERS (ALL LOGOS IN MARQUEE WITH LINKS) ============= */}
       <section className="py-20 px-4">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -733,9 +730,12 @@ export default function Home({ setTab, news }) {
 
             <div className="flex w-max animate-marquee gap-6 px-6">
               {[...partners, ...partners].map((partner, idx) => (
-                <div
+                <a
                   key={idx}
-                  className="w-52 bg-slate-50/80 hover:bg-white border border-slate-100 hover:border-[#0066CC]/50 rounded-2xl p-6 flex flex-col items-center text-center shrink-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066CC]/10 group"
+                  href={partner.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-52 bg-slate-50/80 hover:bg-white border border-slate-100 hover:border-[#0066CC]/50 rounded-2xl p-6 flex flex-col items-center text-center shrink-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066CC]/10 group cursor-pointer"
                 >
                   <div className="w-20 h-20 rounded-2xl bg-white border border-blue-100 shadow-sm flex items-center justify-center mb-4 p-3 group-hover:scale-105 group-hover:border-[#0066CC]/40 transition-all duration-300 overflow-hidden">
                     {partner.logo ? (
@@ -756,7 +756,7 @@ export default function Home({ setTab, news }) {
                   <p className="text-[11px] text-slate-500 mt-1 leading-snug">
                     {partner.subtitle}
                   </p>
-                </div>
+                </a>
               ))}
             </div>
           </div>

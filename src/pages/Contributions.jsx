@@ -111,7 +111,7 @@ const Contributions = ({ setTab }) => {
     {
       id: 4,
       eyebrow: '18TH – 19TH SEPTEMBER 2012',
-      title: '2-Day Workshop on Operational Impact (2012)',
+      title: 'Two-Day Workshop on the Indigenisation of Hydropower Technology',
       description:
         "A workshop on Operational Impact of Hydropower Generation on Host Communities and Lowland Areas in Kwara, Kogi, Kebbi and Niger States was organized by ECN and NACHRED on 18th-19th September 2012. It brought out the plight of the communities in hydropower producing areas and a bill was further developed for the establishment of HYPPADEC.",
       highlight:
@@ -142,7 +142,7 @@ const Contributions = ({ setTab }) => {
         'Sustained national exhibition presence organized by the Federal Ministry of Innovation, Science and Technology, Nigeria.',
       caption: 'Federal Ministry of Innovation, Science & Technology Expo',
       icon: <Award size={18} />,
-      image: '/images/hon-minister.jpg', // Local image
+      image: '/images/hon-minister1.jpg', // Local image
     },
     {
       id: 7,

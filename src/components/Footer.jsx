@@ -108,8 +108,8 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Globe size={15} className="text-sky-400 shrink-0" />
-                <a href="http://www.nachred.org.ng" target="_blank" rel="noopener noreferrer" className="hover:text-sky-300 transition-colors">
-                  www.nachred.org.ng
+                <a href="https://nachred.unilorin.edu.ng/" target="_blank" rel="noopener noreferrer" className="hover:text-sky-300 transition-colors">
+                  nachred.unilorin.edu.ng
                 </a>
               </div>
             </div>
