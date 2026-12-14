@@ -15,7 +15,13 @@ const HERO_IMAGES = [
 const WELCOME_IMAGE = '/images/welcome.jpg';
 const BACKGROUND_IMAGE = '/images/background.jpg';
 const CONTACT_BANNER_IMAGE = '/images/contact-banner.jpg';
-const ACTIVITY_IMAGES = ['/images/hero-1.jpg', '/images/hero-2.jpg', '/images/hero-3.jpg']; 
+
+// Contribution page actual images mapped to home cards
+const ACTIVITY_IMAGES = [
+  '/images/researchers1-group.jpg', // 2-Day Workshop on Small Hydropower
+  '/images/unilorin-shp.jpg',       // 5 kW Cross-Flow System
+  '/images/hon-minister.jpg',       // Tech & Innovation Expo
+];
 
 function useReveal(options = {}) {
   const ref = useRef(null);
@@ -75,22 +81,22 @@ export default function Home({ setTab, news }) {
 
   const activities = [
     {
-      title: '2-Day Workshop on Small Hydropower Development',
-      date: 'Nov 23 – 24, 2021',
+      title: '2-Day Workshop on Indigenization (2021)',
+      date: '23rd – 24th Nov, 2021',
       location: 'UNILORIN Auditorium',
-      desc: 'Small Hydropower Development for Off-Grid Electrification: An Indigenization Approach, jointly organized by NACHRED (ECN) and Rhocom Technology Ltd.',
+      desc: 'A Two-Day Workshop And Exhibition On Small Hydropower Development For Off-Grid Electrification: An Indigenization Approach was organized at the University Of Ilorin Auditorium.',
     },
     {
-      title: '5 kW Cross-Flow Small Hydropower System',
+      title: 'Development of a 5kW Small Hydropower Plant',
       date: 'University of Ilorin Dam',
       location: 'Ilorin, Kwara State',
-      desc: 'Developed using the spill of the University of Ilorin Dam with intake structures, powerhouse, and tailrace to power campus equipment.',
+      desc: 'A small hydropower plant was developed with all the intake structures, the power house and the tailrace at the University of Ilorin.',
     },
     {
-      title: 'Technology & Innovation Expo Participation',
+      title: 'Annual Technology & Innovation Expo (2018 – 2024)',
       date: '2018 – 2024',
       location: 'National Exhibition',
-      desc: 'Annual participation in the Technology and Innovation Expo organized by the Federal Ministry of Innovation, Science and Technology.',
+      desc: 'Annual participation of the Technology and Innovation Expo (2018 – 2024); organized by the Federal Ministry of Innovation, Science and Technology, Nigeria.',
     },
   ];
 
@@ -120,13 +126,20 @@ export default function Home({ setTab, news }) {
     },
   ];
 
+  // ALL TRUSTED PARTNERS WITH LOGOS (Matching screenshot)
   const partners = [
-    { name: 'ECN', subtitle: 'Energy Commission of Nigeria', badge: 'ECN' },
-    { name: 'UNILORIN', subtitle: 'University of Ilorin, Ilorin', badge: 'UI' },
-    { name: 'NCAM', subtitle: 'Agric Mechanization Centre', badge: 'NCAM' },
-    { name: 'N-HYPPADEC', subtitle: 'Hydro Power Areas Dev. Comm.', badge: 'HYP' },
-    { name: 'NHPA', subtitle: 'Nigeria Hydropower Assoc.', badge: 'NHPA' },
-    { name: 'UNIDO', subtitle: 'UN Industrial Dev. Org.', badge: 'UNIDO' },
+    { name: 'ECN', subtitle: 'Energy Commission of Nigeria', badge: 'ECN', logo: '/images/ecn-logo.png' },
+    { name: 'UNILORIN', subtitle: 'University of Ilorin', badge: 'UI', logo: '/images/University-of-Ilorin-logo-icon.png' },
+    { name: 'NCAM', subtitle: 'Agric Mechanization Centre', badge: 'NCAM', logo: '/images/NCAM.png' },
+    { name: 'LNRBDA', subtitle: 'Lower Niger Basin Authority', badge: 'LNRBDA', logo: '/images/LNRBDA.png' },
+    { name: 'N-HYPPADEC', subtitle: 'Hydro Power Areas Dev. Comm.', badge: 'HYP', logo: '/images/HYPPADEC.png' },
+    { name: 'UNIDO', subtitle: 'UN Industrial Dev. Org.', badge: 'UNIDO', logo: '/images/UNIDO.png' },
+    { name: 'NCEE', subtitle: 'Centre for Energy & Environment', badge: 'NCEE', logo: '/images/ncee-logo.png' },
+    { name: 'SERC', subtitle: 'Sokoto Energy Research Centre', badge: 'SERC', logo: '/images/serc.png' },
+    { name: 'NCEEC', subtitle: 'Energy Efficiency & Conservation', badge: 'NCEEC', logo: '/images/NCEEC.png' },
+    { name: 'NCERD', subtitle: 'Energy Research & Dev. (UNN)', badge: 'NCERD', logo: '/images/NCERD.png' },
+    { name: 'NCPRD', subtitle: 'Petroleum Research & Dev. (ATBU)', badge: 'NCPRD', logo: '/images/logo-atbu.png' },
+    { name: 'NHPA', subtitle: 'Nigeria Hydropower Assoc.', badge: 'NHPA', logo: null },
   ];
 
   const metrics = [
@@ -223,7 +236,7 @@ export default function Home({ setTab, news }) {
           100% { transform: translateX(-50%); }
         }
         .animate-marquee {
-          animation: marquee 34s linear infinite;
+          animation: marquee 45s linear infinite;
         }
         .animate-marquee:hover {
           animation-play-state: paused;
@@ -363,7 +376,6 @@ export default function Home({ setTab, news }) {
       <section className="max-w-7xl mx-auto px-4 py-8">
         <Reveal>
           <div className="bg-white rounded-3xl p-8 md:p-12 border border-blue-100/80 shadow-xl shadow-blue-950/5 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            
             <div className="lg:col-span-4 flex flex-col items-center w-full">
               <div className="w-full max-w-xs rounded-2xl overflow-hidden border-2 border-[#0066CC]/40 shadow-lg group">
                 <img
@@ -528,7 +540,6 @@ export default function Home({ setTab, news }) {
               <div
                 className={`${member.sizeClass} bg-white rounded-3xl p-3 sm:p-4 shadow-xl border-2 border-[#0066CC]/45 flex flex-col justify-between group hover:shadow-2xl hover:border-[#0066CC] transition-all duration-500`}
               >
-                {/* Large Portrait Image */}
                 <div className="w-full h-[340px] sm:h-[400px] rounded-2xl overflow-hidden mb-4 border border-blue-100 relative bg-slate-50">
                   <img
                     src={member.image}
@@ -537,12 +548,10 @@ export default function Home({ setTab, news }) {
                   />
                 </div>
 
-                {/* Name Pill */}
                 <div className={`${member.nameClass} text-center font-black text-xs sm:text-sm py-3.5 px-4 rounded-xl uppercase tracking-wide mb-2 shadow-sm`}>
                   {member.name}
                 </div>
 
-                {/* Title / Portfolio Pill */}
                 <div className={`${member.titleClass} text-center font-bold text-[10px] sm:text-xs py-3 px-4 rounded-xl uppercase tracking-wide leading-relaxed shadow-sm`}>
                   {member.title}
                   <br />
@@ -706,7 +715,7 @@ export default function Home({ setTab, news }) {
         </Reveal>
       </section>
 
-      {/* ============= 9. OUR TRUSTED PARTNERS ============= */}
+      {/* ============= 9. OUR TRUSTED PARTNERS (ALL LOGOS IN MARQUEE) ============= */}
       <section className="py-20 px-4">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -718,7 +727,7 @@ export default function Home({ setTab, news }) {
             </p>
           </div>
 
-          <div className="relative max-w-5xl mx-auto bg-white rounded-3xl shadow-xl shadow-blue-950/5 border border-blue-100/80 py-10 overflow-hidden">
+          <div className="relative max-w-6xl mx-auto bg-white rounded-3xl shadow-xl shadow-blue-950/5 border border-blue-100/80 py-10 overflow-hidden">
             <div className="absolute top-0 left-0 w-16 sm:w-24 h-full bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none"></div>
             <div className="absolute top-0 right-0 w-16 sm:w-24 h-full bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none"></div>
 
@@ -726,17 +735,25 @@ export default function Home({ setTab, news }) {
               {[...partners, ...partners].map((partner, idx) => (
                 <div
                   key={idx}
-                  className="w-56 bg-slate-50/80 hover:bg-white border border-slate-100 hover:border-[#0066CC]/50 rounded-2xl p-7 flex flex-col items-center text-center shrink-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066CC]/10 group"
+                  className="w-52 bg-slate-50/80 hover:bg-white border border-slate-100 hover:border-[#0066CC]/50 rounded-2xl p-6 flex flex-col items-center text-center shrink-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#0066CC]/10 group"
                 >
-                  <div className="w-20 h-20 rounded-2xl bg-white border border-blue-100 shadow-sm flex items-center justify-center mb-4 p-3 group-hover:scale-105 group-hover:border-[#0066CC]/40 transition-all duration-300">
-                    <span className="text-sm font-black tracking-wider text-[#0066CC]">
-                      {partner.badge}
-                    </span>
+                  <div className="w-20 h-20 rounded-2xl bg-white border border-blue-100 shadow-sm flex items-center justify-center mb-4 p-3 group-hover:scale-105 group-hover:border-[#0066CC]/40 transition-all duration-300 overflow-hidden">
+                    {partner.logo ? (
+                      <img
+                        src={partner.logo}
+                        alt={partner.name}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <span className="text-sm font-black tracking-wider text-[#0066CC]">
+                        {partner.badge}
+                      </span>
+                    )}
                   </div>
-                  <h4 className="text-sm font-black text-slate-900 uppercase tracking-wide group-hover:text-[#0066CC] transition-colors">
+                  <h4 className="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wide group-hover:text-[#0066CC] transition-colors">
                     {partner.name}
                   </h4>
-                  <p className="text-xs text-slate-500 mt-1 leading-snug">
+                  <p className="text-[11px] text-slate-500 mt-1 leading-snug">
                     {partner.subtitle}
                   </p>
                 </div>

@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Building2, Globe2, Zap, ArrowRight, ExternalLink } from 'lucide-react';
 
-// 1. HERO IMAGE UPDATED TO LOCAL DAM IMAGE
 const PARTNERS_HERO_IMAGE = '/images/hero-dam1.jpg';
 
 function useReveal(options = {}) {
@@ -59,81 +58,95 @@ const Partners = ({ setTab }) => {
     }
   };
 
+  // Updated Sister ECN Centres with logos
   const ecnCentres = [
     {
       name: 'National Centre for Energy and Environment, University of Benin',
       short: 'NCEE • UNIBEN',
       category: 'ECN Energy Research Centre',
       url: 'https://ncee.org.ng/',
+      logo: '/images/ncee-logo.png',
     },
     {
       name: 'Sokoto Energy Research Centre',
       short: 'SERC',
       category: 'ECN Energy Research Centre',
       url: 'https://serc.energy.gov.ng/pages/about/about-serc.html',
+      logo: '/images/serc.png',
     },
     {
       name: 'National Centre for Energy Efficiency and Conservation, University of Lagos',
       short: 'NCEEC • UNILAG',
       category: 'ECN Energy Research Centre',
       url: 'https://nceec-gov-ng.webflow.io/',
+      logo: '/images/NCEEC.png',
     },
     {
       name: 'National Centre for Energy Research and Development, University of Nigeria, Nsukka',
       short: 'NCERD • UNN',
       category: 'ECN Energy Research Centre',
       url: 'https://energyresearch.unn.edu.ng/',
+      logo: '/images/NCERD.png',
     },
     {
       name: 'National Centre for Petroleum Research and Development, ATBU, Bauchi',
       short: 'NCPRD • ATBU',
       category: 'ECN Energy Research Centre',
       url: 'https://atbu.edu.ng/directorates-and-centers/',
+      logo: '/images/logo-atbu.png',
     },
   ];
 
+  // Updated Institutional Partners with logos (NHPA and NSE have null logo)
   const institutionalPartners = [
     {
       name: 'National Centre for Agricultural Mechanization (NCAM)',
       short: 'NCAM',
       category: 'Research & Mechanization',
       url: 'https://ncam.gov.ng/',
+      logo: '/images/NCAM.png',
     },
     {
       name: 'Lower Niger River Basin Development Authority, Ilorin',
       short: 'LNRBDA',
       category: 'River Basin Authority',
       url: 'http://www.lnrbda.gov.ng/',
+      logo: '/images/LNRBDA.png',
     },
     {
       name: 'Nigeria Hydropower Professional Association (NHPA)',
       short: 'NHPA',
       category: 'Professional Body',
       url: 'https://nhpa.org.ng/',
+      logo: null,
     },
     {
       name: 'Nigeria Society of Engineers, Ilorin Chapter',
       short: 'NSE • ILORIN',
       category: 'Engineering Society',
       url: 'https://nse.org.ng/about/branches/',
+      logo: null,
     },
     {
       name: 'University of Ilorin, Ilorin, Nigeria',
       short: 'UNILORIN',
       category: 'Host University',
       url: 'https://www.unilorin.edu.ng/',
+      logo: '/images/University-of-Ilorin-logo-icon.png',
     },
     {
       name: 'National-Hydroelectric Power Producing Areas Development Commission (N-HYPPADEC)',
       short: 'N-HYPPADEC',
       category: 'Development Commission',
       url: 'https://www.nhyppadec.gov.ng/',
+      logo: '/images/HYPPADEC.png',
     },
     {
       name: 'United Nations Industrial Development Organization (UNIDO)',
       short: 'UNIDO',
       category: 'International Partner',
       url: 'https://www.unido.org/sub-sites/unido-worldwide/africa/offices/nigeria',
+      logo: '/images/UNIDO.png',
     },
   ];
 
@@ -195,7 +208,7 @@ const Partners = ({ setTab }) => {
         }
       `}</style>
 
-      {/* ============= 1. SUB-HERO BANNER (Consistent Design System) ============= */}
+      {/* ============= 1. SUB-HERO BANNER ============= */}
       <section className="relative text-white py-20 px-4 text-center overflow-hidden bg-[#0B1120]">
         <div
           className="absolute inset-0 bg-cover bg-center z-0 opacity-90"
@@ -206,7 +219,6 @@ const Partners = ({ setTab }) => {
           }}
         />
 
-        {/* Consistent 135deg Dark Slate/Midnight Gradient */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
@@ -215,7 +227,6 @@ const Partners = ({ setTab }) => {
           }}
         />
 
-        {/* Ambient Glows matched to #3B7BF6 / #2563EB / #4B89FF */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#3B7BF6]/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
         <div className="absolute bottom-4 right-10 w-60 h-60 bg-[#2563EB]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
         <div className="absolute top-8 left-10 w-48 h-48 bg-[#4B89FF]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
@@ -227,8 +238,6 @@ const Partners = ({ setTab }) => {
             opacity: Math.max(0.2, 1 - scrollY / 500),
           }}
         >
-          {/* Badge removed */}
-
           <p className="text-[#93C5FD] font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             National &amp; International Synergy Driving NACHRED
           </p>
@@ -266,7 +275,7 @@ const Partners = ({ setTab }) => {
         </Reveal>
       </section>
 
-      {/* ============= 3. INSTITUTIONAL, BASIN, ENGINEERING & GLOBAL PARTNERS ============= */}
+      {/* ============= 3. INSTITUTIONAL & SECTOR PARTNERS ============= */}
       <section className="max-w-6xl mx-auto px-4 py-6">
         <Reveal>
           <div className="mb-10">
@@ -291,8 +300,16 @@ const Partners = ({ setTab }) => {
 
                 <div className="relative">
                   <div className="flex items-center justify-between gap-3 mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-[#3B7BF6]/5 border border-[#3B7BF6]/10 text-[#3B7BF6] group-hover:bg-[#3B7BF6] group-hover:text-white group-hover:rotate-6 transition-all duration-300 flex items-center justify-center shrink-0">
-                      <Globe2 size={20} />
+                    <div className="w-14 h-14 rounded-2xl bg-[#3B7BF6]/5 border border-[#3B7BF6]/10 text-[#3B7BF6] group-hover:border-[#3B7BF6]/40 transition-all duration-300 flex items-center justify-center shrink-0 overflow-hidden p-2">
+                      {partner.logo ? (
+                        <img
+                          src={partner.logo}
+                          alt={partner.name}
+                          className="w-full h-full object-contain"
+                        />
+                      ) : (
+                        <Globe2 size={22} className="group-hover:scale-110 transition-transform" />
+                      )}
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-[#3B7BF6] bg-[#3B7BF6]/5 border border-[#3B7BF6]/20 px-3 py-1 rounded-full">
                       {partner.short}
@@ -350,8 +367,16 @@ const Partners = ({ setTab }) => {
                   style={{ transitionDelay: `${index * 40}ms` }}
                   className="flex items-start gap-4 bg-slate-50/85 hover:bg-white p-5 rounded-2xl border border-slate-100 hover:border-[#3B7BF6] hover:shadow-md transition-all duration-300 group"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#3B7BF6]/5 text-[#3B7BF6] group-hover:bg-[#3B7BF6] group-hover:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
-                    <Building2 size={19} />
+                  <div className="w-14 h-14 rounded-xl bg-white border border-slate-200/80 text-[#3B7BF6] flex items-center justify-center shrink-0 mt-0.5 transition-colors overflow-hidden p-2">
+                    {centre.logo ? (
+                      <img
+                        src={centre.logo}
+                        alt={centre.name}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <Building2 size={22} />
+                    )}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2 mb-1">
