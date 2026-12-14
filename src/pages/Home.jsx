@@ -327,7 +327,7 @@ export default function Home({ setTab, news }) {
           </h1>
 
           <p className="text-base md:text-lg text-white mb-10 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] animate-[fadeInUp_1s_ease-out_0.4s_both]">
-            A world-class centre for the advancement of knowledge in hydropower technology and management under the Energy Commission of Nigeria at the University of Ilorin.
+            A world-Class Centre for the advancement of knowledge in hydropower technology and management under the Energy Commission of Nigeria at the University of Ilorin.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 animate-[fadeInUp_1.1s_ease-out_0.55s_both]">
