@@ -128,7 +128,6 @@ const History = () => {
           }}
         />
 
-        {/* Consistent 135deg Dark Slate/Midnight Gradient */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
@@ -137,7 +136,6 @@ const History = () => {
           }}
         />
 
-        {/* Ambient Glows */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#3B7BF6]/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
         <div className="absolute bottom-4 right-10 w-60 h-60 bg-[#2563EB]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
         <div className="absolute top-8 left-10 w-48 h-48 bg-[#4B89FF]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
@@ -208,38 +206,18 @@ const History = () => {
               </div>
             </div>
 
-            {/* Founding Leadership Highlight Box */}
-            <div className="bg-gradient-to-br from-slate-50 via-white to-[#3B7BF6]/5 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 items-center border border-[#3B7BF6]/20 mb-8 relative overflow-hidden shadow-sm">
+            {/* Founding Leadership Highlight Box - Removed Picture and Badge */}
+            <div className="bg-gradient-to-br from-slate-50 via-white to-[#3B7BF6]/5 rounded-2xl p-6 md:p-8 border border-[#3B7BF6]/20 mb-8 relative overflow-hidden shadow-sm">
               <div className="absolute -top-12 -right-12 w-44 h-44 bg-[#3B7BF6]/10 rounded-full blur-2xl pointer-events-none"></div>
 
-              {/* Founder Image Container - Fixed to display fully */}
-              <div className="w-40 md:w-48 bg-white rounded-2xl shadow-md shrink-0 border-2 border-[#3B7BF6]/40 flex flex-col relative z-10 group hover:border-[#4B89FF] transition-colors overflow-hidden">
-                <div className="w-full h-44 md:h-52 bg-slate-200">
-                  <img
-                    src="/images/founder.jpg"
-                    alt="Professor Emeritus Abubakar Sani Sambo"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="flex flex-col items-center justify-center p-3 text-center bg-[#3B7BF6] w-full">
-                  <p className="text-[11px] md:text-xs font-black text-white uppercase leading-tight">
-                    Professor Emeritus Abubakar Sani Sambo
-                  </p>
-                
-                </div>
-              </div>
-
               <div className="relative z-10">
-                <span className="inline-block bg-[#3B7BF6] text-white text-[10px] font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-3 shadow-sm">
-                  Founding Leadership
-                </span>
                 <h3 className="font-black text-slate-900 text-lg md:text-xl mb-3 leading-snug">
                   Established Under the Supervision of Prof. Abubakar Sani Sambo and Pioneer Leadership of Prof. B. F. Sule
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   The National Centre for Hydropower Research and Development (NACHRED) was established in{' '}
                   <strong className="text-slate-900">July 2008</strong> by the Federal Government of Nigeria as a university-based research center hosted at the University of Ilorin (UNILORIN). Its creation took place under the supervision of the Energy Commission of Nigeria (ECN), then led by its Director-General,{' '}
-                  <strong className="text-slate-900">  Professor Emeritus Abubakar Sani Sambo (2005–2013)</strong>. Activities officially commenced in{' '}
+                  <strong className="text-slate-900">Professor Emeritus Abubakar Sani Sambo (2005–2013)</strong>. Activities officially commenced in{' '}
                   <strong className="text-slate-900">December 2008</strong> with the appointment of{' '}
                   <strong className="text-slate-900">Prof. Bolaji Abdulfatai Sule</strong>, a Professor of Civil Engineering and former Deputy Vice-Chancellor (Management Services) at UNILORIN, as the center&apos;s pioneer Director.
                 </p>

@@ -1,6 +1,6 @@
 // src/pages/Gallery.jsx
 import React, { useState, useEffect, useRef } from 'react';
-import { Camera, Maximize2, X, ChevronLeft, ChevronRight, Award, Users, Cpu } from 'lucide-react';
+import { Camera, Maximize2, X, ChevronLeft, ChevronRight, Award, Cpu } from 'lucide-react';
 
 // 1. HERO IMAGE
 const GALLERY_HERO_IMAGE = '/images/library.jpg';
@@ -46,7 +46,7 @@ function Reveal({ children, delay = 0, className = '', as: Tag = 'div' }) {
 // 2. ORGANIZED DATA GROUPS
 const DAM_IMAGES = [
   { id: 1, src: '/images/hero-1.jpg', caption: 'Hydropower Dam Infrastructure' },
-  { id: 2, src: '/images/hero-2.jpg', caption: 'Nachred Building  ' },
+  { id: 2, src: '/images/hero-2.jpg', caption: 'Nachred Building' },
   { id: 3, src: '/images/hero-3.jpg', caption: 'The DG ECN, Dr. Mustapha Abdullahi at the Centre’s SHP station at the University Dam' },
   { id: 4, src: '/images/hero-4.jpg', caption: 'All NACHRED staff' },
   { id: 5, src: '/images/hero-5.jpg', caption: 'NACHRED Solar Mini Grid' },
@@ -58,28 +58,12 @@ const DAM_IMAGES = [
   { id: 11, src: '/images/dg-shp.jpg', caption: 'DG ECN at the Centre SHP station' },
 ];
 
-const LEADERSHIP_IMAGES = [
-  { id: 12, src: '/images/team-1.jpg', caption: 'Minister of innovation, science and technology', name: 'Dr. Kingsley T. Udeh' },
-  { id: 13, src: '/images/team-2.jpg', caption: 'Director general of ECN', name: 'Dr. Mustapha Abdullahi' },
-  { id: 14, src: '/images/welcome.jpg', caption: 'Director of NACHRED', name: 'Prof. Omodele A. Eletta' },
-  { id: 15, src: '/images/founder.jpg', caption: 'Founding Leadership', name: 'Prof. Emeritus Abubakar S. Sambo' },
-];
-
 const STAFF_GROUPS = [
   { id: 16, src: '/images/admin-group.jpg', caption: 'NACHRED Admin Staff' },
   { id: 17, src: '/images/all-staff-group.jpg', caption: 'All NACHRED Staff' },
   { id: 18, src: '/images/management-group.jpg', caption: 'NACHRED Management Group' },
   { id: 19, src: '/images/researchers-group.jpg', caption: 'Researchers & Unit Heads' },
   { id: 20, src: '/images/technical-group.jpg', caption: 'NACHRED Technical Staff' },
-];
-
-const STAFF_PORTRAITS = [
-  { id: 21, src: '/images/staff-1.jpg', caption: 'NACHRED Director' },
-  { id: 22, src: '/images/staff-2.jpg', caption: 'Staff Member' },
-  { id: 23, src: '/images/staff-3.jpg', caption: 'Staff Member' },
-  { id: 24, src: '/images/staff-4.jpg', caption: 'Staff Member' },
-  { id: 25, src: '/images/staff-5.jpg', caption: 'Staff Member' },
-  { id: 26, src: '/images/staff-6.jpg', caption: 'Staff Member' },
 ];
 
 const EQUIPMENT_CAD = [
@@ -98,13 +82,38 @@ const EQUIPMENT_CAD = [
   { id: 39, src: '/images/fuelless-2.jpg', caption: 'Fuelless Generator Schematic', type: 'CAD Design' },
 ];
 
-// 3. COMBINED ARRAY FOR LIGHTBOX NAVIGATION
+// 3. DSC FIELD INSPECTION & FACILITY IMAGES
+const DSC_FIELD_GALLERY = [
+  { id: 40, src: '/images/DSC_0944.jpg', caption: 'NACHRED SHP Field Inspection', type: 'Field Visit' },
+  { id: 41, src: '/images/DSC_0948.jpg', caption: 'Site Inspection at Hydropower Station', type: 'Field Visit' },
+  { id: 42, src: '/images/DSC_0962 (1).jpg', caption: 'NACHRED Library Interior', type: 'Facility' },
+  { id: 43, src: '/images/DSC_0963.jpg', caption: 'NACHRED Library Interior', type: 'Facility' },
+  { id: 44, src: '/images/DSC_0967 (1).jpg', caption: 'Technical Workshop & Testing', type: 'Facility' },
+  { id: 45, src: '/images/DSC_0971.jpg', caption: 'Research Office Operations', type: 'Facility' },
+  { id: 46, src: '/images/DSC_0983.jpg', caption: 'Directorate & Research Workspace', type: 'Facility' },
+  { id: 47, src: '/images/DSC_0985.jpg', caption: 'Outdoor Equipment Setup', type: 'Equipment' },
+  { id: 48, src: '/images/DSC_0987.jpg', caption: 'Turbine Testing Rig', type: 'Equipment' },
+  { id: 49, src: '/images/DSC_0988 (1).jpg', caption: 'Pumped Storage Demo Setup', type: 'Equipment' },
+  { id: 50, src: '/images/DSC_0988.jpg', caption: 'Hydropower Demonstration Unit', type: 'Equipment' },
+  { id: 51, src: '/images/DSC_0991.jpg', caption: 'Outdoor Electrical Infrastructure', type: 'Facility' },
+  { id: 52, src: '/images/DSC_0992.jpg', caption: 'NACHRED Station Building', type: 'Facility' },
+  { id: 53, src: '/images/DSC_0993.jpg', caption: 'Crossflow Turbine Installation', type: 'Equipment' },
+  { id: 54, src: '/images/DSC_0994.jpg', caption: 'Hydro Turbine Assembly', type: 'Equipment' },
+  { id: 55, src: '/images/DSC_0996.jpg', caption: 'Turbine Runner Wheel', type: 'Equipment' },
+  { id: 56, src: '/images/DSC_1001.jpg', caption: 'Penstock & Water Channel', type: 'Equipment' },
+  { id: 57, src: '/images/DSC_1004.jpg', caption: 'Turbine Casing & Piping', type: 'Equipment' },
+  { id: 58, src: '/images/DSC_1005 (1).jpg', caption: 'Dual Runner Turbine Setup', type: 'Equipment' },
+  { id: 59, src: '/images/DSC_1005.jpg', caption: 'Hydro Turbine Testing Unit', type: 'Equipment' },
+  { id: 60, src: '/images/DSC_1007 (1).jpg', caption: 'Archimedes Screw Turbine Assembly', type: 'Equipment' },
+  { id: 61, src: '/images/DSC_1007.jpg', caption: 'Screw Turbine System View', type: 'Equipment' },
+];
+
+// 4. COMBINED ARRAY FOR LIGHTBOX NAVIGATION
 const ALL_IMAGES = [
   ...DAM_IMAGES,
-  ...LEADERSHIP_IMAGES,
   ...STAFF_GROUPS,
-  ...STAFF_PORTRAITS,
   ...EQUIPMENT_CAD,
+  ...DSC_FIELD_GALLERY,
 ];
 
 const Gallery = () => {
@@ -143,11 +152,29 @@ const Gallery = () => {
 
   const galleryMetrics = [
     { label: 'Visual Archive', value: `${ALL_IMAGES.length} Featured Plates`, icon: <Camera className="w-5 h-5" /> },
-    { label: 'Institutional', value: 'Leadership & Staff', icon: <Users className="w-5 h-5" /> },
     { label: 'Engineering', value: 'Turbines & CAD', icon: <Cpu className="w-5 h-5" /> },
+    { label: 'Field & Lab', value: 'Inspections & Prototypes', icon: <Award className="w-5 h-5" /> },
   ];
 
   const activeLightboxItem = lightboxIndex !== null ? ALL_IMAGES[lightboxIndex] : null;
+
+  // Layout spans for the creative bento arrangement in Field Inspections & Prototypes
+  const getDscLayoutClass = (index) => {
+    switch (index) {
+      case 0:
+        return 'md:col-span-2 md:row-span-2';
+      case 1:
+        return 'md:col-span-2 md:row-span-1';
+      case 6:
+        return 'md:col-span-2 md:row-span-1';
+      case 9:
+        return 'md:col-span-2 md:row-span-1';
+      case 14:
+        return 'md:col-span-2 md:row-span-1';
+      default:
+        return 'md:col-span-1 md:row-span-1';
+    }
+  };
 
   return (
     <div className="bg-white min-h-screen w-full max-w-full text-slate-800 font-sans selection:bg-[#3B7BF6] selection:text-white pb-24 overflow-x-clip">
@@ -204,7 +231,7 @@ const Gallery = () => {
           </h1>
 
           <p className="text-sm md:text-base text-slate-100 max-w-2xl mx-auto leading-relaxed font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] animate-[fadeInUp_1s_ease-out_0.4s_both]">
-            A comprehensive visual archive of NACHRED's leadership, engineering innovations, staff, and facility infrastructure.
+            A comprehensive visual archive of NACHRED's engineering innovations, group milestones, facility infrastructure, and field inspections.
           </p>
         </div>
       </section>
@@ -233,7 +260,7 @@ const Gallery = () => {
 
       <div className="max-w-7xl mx-auto px-4 relative z-20 space-y-20">
         
-        {/* ============= SECTION A: THE DAM & FACILITY FEATURE (BIG & BEAUTIFUL) ============= */}
+        {/* ============= SECTION A: THE DAM & FACILITY FEATURE ============= */}
         <section>
           <Reveal>
             <div className="flex items-center gap-4 mb-8">
@@ -246,7 +273,6 @@ const Gallery = () => {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
-            {/* Main Big Feature Image */}
             <div className="md:col-span-8 md:row-span-2">
               <Reveal>
                 <button
@@ -266,7 +292,6 @@ const Gallery = () => {
               </Reveal>
             </div>
 
-            {/* Smaller Scenery Side Images */}
             <div className="md:col-span-4 flex flex-col gap-4 md:gap-6">
               {DAM_IMAGES.slice(1, 5).map((item, i) => (
                 <Reveal key={item.id} delay={i * 100} className="flex-1">
@@ -283,7 +308,6 @@ const Gallery = () => {
             </div>
           </div>
 
-          {/* Bottom Row of Scenery Images */}
           <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mt-4 md:mt-6">
             {DAM_IMAGES.slice(5).map((item, i) => (
               <Reveal key={item.id} delay={i * 80}>
@@ -299,40 +323,7 @@ const Gallery = () => {
           </div>
         </section>
 
-        {/* ============= SECTION B: LEADERSHIP & EXECUTIVE TEAM ============= */}
-        <section>
-          <Reveal>
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-1.5 h-8 bg-[#3B7BF6] rounded-full"></div>
-              <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-              Leadership Portraits  <span className="text-[#3B7BF6]"> and  History </span>
-              </h2>
-              <div className="h-px bg-slate-200 flex-grow hidden sm:block"></div>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {LEADERSHIP_IMAGES.map((item, i) => (
-              <Reveal key={item.id} delay={i * 100}>
-                <button
-                  onClick={() => setLightboxIndex(ALL_IMAGES.findIndex(img => img.id === item.id))}
-                  className="w-full bg-white rounded-3xl p-3 border border-slate-200 shadow-lg hover:shadow-2xl hover:border-[#3B7BF6] hover:-translate-y-1 transition-all duration-300 group cursor-pointer text-left"
-                >
-                  <div className="w-full aspect-[4/5] bg-slate-50 rounded-2xl overflow-hidden mb-4 relative">
-                    <img src={item.src} alt={item.caption} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-                    <div className="absolute top-3 right-3 w-8 h-8 bg-slate-900/60 rounded-lg backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"><Maximize2 size={14} /></div>
-                  </div>
-                  <div className="bg-[#0B1120] text-white text-center py-3 px-2 rounded-xl group-hover:bg-[#3B7BF6] transition-colors">
-                    <p className="font-black text-[10px] md:text-xs uppercase tracking-wide truncate">{item.name}</p>
-                    <p className="font-medium text-[8px] md:text-[9px] text-slate-300 uppercase tracking-wider mt-1 truncate">{item.caption}</p>
-                  </div>
-                </button>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        {/* ============= SECTION C: GROUP PHOTOS ============= */}
+        {/* ============= SECTION B: GROUP PHOTOS ============= */}
         <section>
           <Reveal>
             <div className="flex items-center gap-4 mb-8">
@@ -363,7 +354,7 @@ const Gallery = () => {
           </div>
         </section>
 
-        {/* ============= SECTION D: INDIGENOUS EQUIPMENT & CAD ============= */}
+        {/* ============= SECTION C: INDIGENOUS EQUIPMENT & CAD ============= */}
         <section>
           <Reveal>
             <div className="flex items-center gap-4 mb-8">
@@ -382,7 +373,6 @@ const Gallery = () => {
                   onClick={() => setLightboxIndex(ALL_IMAGES.findIndex(img => img.id === item.id))}
                   className="w-full h-full bg-slate-50 rounded-3xl border border-slate-200 shadow-md hover:shadow-xl hover:border-[#3B7BF6] hover:-translate-y-1 transition-all duration-300 group cursor-pointer flex flex-col overflow-hidden p-3"
                 >
-                  {/* White background for CAD and object-contain */}
                   <div className="w-full h-48 bg-white rounded-2xl overflow-hidden mb-3 relative flex items-center justify-center border border-slate-100">
                     <img src={item.src} alt={item.caption} className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500" />
                   </div>
@@ -398,31 +388,49 @@ const Gallery = () => {
           </div>
         </section>
 
-        {/* ============= SECTION E: MANAGEMENT PORTRAITS ============= */}
+        {/* ============= SECTION D: CREATIVE BENTO FIELD INSPECTIONS & PROTOTYPES ============= */}
         <section>
           <Reveal>
             <div className="flex items-center gap-4 mb-8">
               <div className="w-1.5 h-8 bg-[#3B7BF6] rounded-full"></div>
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                Management <span className="text-[#3B7BF6]">Portraits</span>
+                Field Inspections &amp; <span className="text-[#3B7BF6]">Prototypes</span>
               </h2>
               <div className="h-px bg-slate-200 flex-grow hidden sm:block"></div>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {STAFF_PORTRAITS.map((item, i) => (
-              <Reveal key={item.id} delay={i * 80}>
-                <button
-                  onClick={() => setLightboxIndex(ALL_IMAGES.findIndex(img => img.id === item.id))}
-                  className="w-full bg-white rounded-2xl p-2 border border-slate-200 shadow-sm hover:shadow-lg hover:border-[#3B7BF6] hover:-translate-y-1 transition-all duration-300 group cursor-pointer"
-                >
-                  <div className="w-full aspect-[4/5] bg-slate-100 rounded-xl overflow-hidden relative">
-                    <img src={item.src} alt={item.caption} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
-                  </div>
-                </button>
-              </Reveal>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-4 auto-rows-[220px] md:auto-rows-[260px] gap-4 md:gap-6">
+            {DSC_FIELD_GALLERY.map((item, i) => {
+              const layoutClass = getDscLayoutClass(i);
+              return (
+                <Reveal key={item.id} delay={i * 40} className={`${layoutClass} h-full`}>
+                  <button
+                    onClick={() => setLightboxIndex(ALL_IMAGES.findIndex(img => img.id === item.id))}
+                    className="w-full h-full rounded-3xl overflow-hidden relative group cursor-pointer border border-slate-200 shadow-md hover:shadow-2xl hover:border-[#3B7BF6] transition-all duration-300 bg-white p-3 flex flex-col items-center justify-center"
+                  >
+                    {/* Pure white background container so image blends seamlessly */}
+                    <div className="w-full flex-grow flex items-center justify-center overflow-hidden bg-white">
+                      <img
+                        src={item.src}
+                        alt={item.caption}
+                        className="max-w-full max-h-full object-contain group-hover:scale-[1.03] transition-transform duration-700"
+                      />
+                    </div>
+                    
+                    {/* Clean bottom caption without dark blocky background */}
+                    <div className="w-full pt-2 px-1 flex items-center justify-between gap-2 bg-white">
+                      <h3 className="text-slate-900 font-black text-[11px] sm:text-xs md:text-sm leading-snug text-left truncate">
+                        {item.caption}
+                      </h3>
+                      <div className="w-7 h-7 bg-slate-100 group-hover:bg-[#3B7BF6] group-hover:text-white text-slate-600 rounded-lg flex items-center justify-center shrink-0 transition-colors">
+                        <Maximize2 size={13} />
+                      </div>
+                    </div>
+                  </button>
+                </Reveal>
+              );
+            })}
           </div>
         </section>
 
