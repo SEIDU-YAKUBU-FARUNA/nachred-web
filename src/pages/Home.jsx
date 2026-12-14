@@ -336,7 +336,7 @@ export default function Home({ setTab, news }) {
               onClick={() => handleNavigate('history')}
               className="bg-[#0066CC]/90 hover:bg-[#0052A3] text-white font-semibold px-8 py-4 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#06182c]/40 hover:-translate-y-1 hover:shadow-[#0066CC]/45 active:translate-y-0 cursor-pointer hover:scale-105 animate-ripple inline-flex items-center justify-center border border-sky-200/35"
             >
-              Our  NACHRED Mandate
+              Our Mandate
             </Link>
             <Link
               to="/library/projects"
@@ -496,7 +496,7 @@ export default function Home({ setTab, news }) {
                   Historical Context
                 </span>
                 <h3 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight">
-                  Background of <span className="text-[#0066CC]">NACHRED</span>
+                   BACKGROUND AND ESTABLISHMENT OF <span className="text-[#0066CC]">NACHRED</span>
                 </h3>
               </div>
 
