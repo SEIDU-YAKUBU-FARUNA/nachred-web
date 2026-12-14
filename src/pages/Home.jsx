@@ -106,7 +106,7 @@ export default function Home({ setTab, news }) {
   const executiveTeam = [
     {
       id: 'director',
-      name: 'DR. KINGSLEY TOCHUKWU UDEH SAN',
+      name: 'DR. KINGSLEY TOCHUKWU UDEH (SAN)',
       title: 'MINISTER OF INNOVATION, SCIENCE AND TECHNOLOGY',
       subtitle: 'FEDERAL REPUBLIC OF NIGERIA',
       image: '/images/team-1.jpg',
@@ -117,7 +117,7 @@ export default function Home({ setTab, news }) {
     {
       id: 'ag-director',
       name: 'DR. MUSTAPHA ABDULLAHI',
-      title: 'DIRECTOR GENERAL / CHIEF EXECUTIVE OFFICER',
+      title: 'DIRECTOR GENERAL / CHIEF EXECUTIVE OFFICER,  FNSE. CEng. MIMechE',
       subtitle: 'ENERGY COMMISSION OF NIGERIA',
       image: '/images/team-2.jpg',
       sizeClass: 'w-full max-w-sm',
@@ -569,7 +569,7 @@ export default function Home({ setTab, news }) {
               onClick={() => handleNavigate('management')}
               className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#0066CC] hover:text-white bg-blue-50 hover:bg-[#0066CC] px-8 py-3.5 rounded-full border-2 border-[#0066CC] transition-all shadow-sm cursor-pointer group hover:-translate-y-1 hover:shadow-lg"
             >
-              <span>Meet the Full NACHRED Team</span>
+              <span>MEET THE NACHRED MANAGEMENT TEAM</span>
               <span className="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
             </Link>
           </div>
