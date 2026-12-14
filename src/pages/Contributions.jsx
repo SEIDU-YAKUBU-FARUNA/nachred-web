@@ -94,7 +94,7 @@ const Contributions = ({ setTab }) => {
         'Technical guidance and advisory support across small and medium hydropower engineering applications.',
       caption: 'Hydropower Engineering & Technical Advisory',
       icon: <Briefcase size={18} />,
-      image: '/images/vc-meeting.jpg', // Local image
+      image: '/images/water-resources.jpg', // Local image
     },
     {
       id: 3,
