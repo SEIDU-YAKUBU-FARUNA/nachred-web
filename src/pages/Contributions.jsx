@@ -10,6 +10,8 @@ import {
   Lightbulb,
   Wrench,
   ArrowRight,
+  Maximize2,
+  X,
 } from 'lucide-react';
 
 // 1. HERO IMAGE UPDATED
@@ -55,6 +57,7 @@ function Reveal({ children, delay = 0, className = '', as: Tag = 'div' }) {
 
 const Contributions = ({ setTab }) => {
   const [scrollY, setScrollY] = useState(0);
+  const [zoomedImage, setZoomedImage] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -79,8 +82,7 @@ const Contributions = ({ setTab }) => {
         'Complete civil & electromechanical setup (intake structures, powerhouse, and tailrace) demonstrated on campus at the University of Ilorin.',
       caption: 'University of Ilorin • 5kW Small Hydropower Demonstration',
       icon: <Zap size={18} />,
-      image:
-        'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&q=80&w=1200',
+      image: '/images/unilorin-shp.jpg', // Local image
     },
     {
       id: 2,
@@ -92,8 +94,7 @@ const Contributions = ({ setTab }) => {
         'Technical guidance and advisory support across small and medium hydropower engineering applications.',
       caption: 'Hydropower Engineering & Technical Advisory',
       icon: <Briefcase size={18} />,
-      image:
-        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1200',
+      image: '/images/vc-meeting.jpg', // Local image
     },
     {
       id: 3,
@@ -105,8 +106,7 @@ const Contributions = ({ setTab }) => {
         'Developed in collaboration with the Centre for Open and Distance Learning (CODL), University of Ilorin.',
       caption: 'UNILORIN CODL • Hydropower Training & Capacity Platform',
       icon: <GraduationCap size={18} />,
-      image:
-        'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=1200',
+      image: '/images/codl-visit.jpg', // Local image
     },
     {
       id: 4,
@@ -118,8 +118,7 @@ const Contributions = ({ setTab }) => {
         'Focused on host and lowland communities across Kwara, Kogi, Kebbi, and Niger States, supporting legislative groundwork for HYPPADEC.',
       caption: 'ECN & NACHRED Workshop • Host Communities & HYPPADEC',
       icon: <Users size={18} />,
-      image:
-        'https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&q=80&w=1200',
+      image: '/images/nhyppadec-visitors.jpg', // Local image
     },
     {
       id: 5,
@@ -131,8 +130,7 @@ const Contributions = ({ setTab }) => {
         'Showcased at NOTAP Arena, Abuja under "Investors and Innovators Techmart for Commercialization".',
       caption: 'NOTAP Techmart Exhibition, Abuja • 15kW Mobile Solar Inverter',
       icon: <Lightbulb size={18} />,
-      image:
-        'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=1200',
+      image: '/images/hero-5.jpg', // Local image
     },
     {
       id: 6,
@@ -144,8 +142,7 @@ const Contributions = ({ setTab }) => {
         'Sustained national exhibition presence organized by the Federal Ministry of Innovation, Science and Technology, Nigeria.',
       caption: 'Federal Ministry of Innovation, Science & Technology Expo',
       icon: <Award size={18} />,
-      image:
-        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=1200',
+      image: '/images/hon-minister.jpg', // Local image
     },
     {
       id: 7,
@@ -157,8 +154,7 @@ const Contributions = ({ setTab }) => {
         'Jointly organized by NACHRED (Energy Commission of Nigeria) and Rhocom Technology Ltd at the University of Ilorin Auditorium.',
       caption: 'University of Ilorin Auditorium • Off-Grid Small Hydropower',
       icon: <Wrench size={18} />,
-      image:
-        'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=1200',
+      image: '/images/researchers1-group.jpg', // Local image
     },
   ];
 
@@ -219,7 +215,7 @@ const Contributions = ({ setTab }) => {
         }
       `}</style>
 
-      {/* ============= 1. HERO BANNER (Consistent Design System) ============= */}
+      {/* ============= 1. HERO BANNER ============= */}
       <section className="relative text-white py-20 px-4 text-center overflow-hidden bg-[#0B1120]">
         <div
           className="absolute inset-0 bg-cover bg-center z-0 opacity-90"
@@ -230,7 +226,6 @@ const Contributions = ({ setTab }) => {
           }}
         />
 
-        {/* Consistent 135deg Dark Slate/Midnight Gradient */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
@@ -239,7 +234,6 @@ const Contributions = ({ setTab }) => {
           }}
         />
 
-        {/* Ambient Glows matched to #3B7BF6 / #2563EB / #4B89FF */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#3B7BF6]/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
         <div className="absolute bottom-4 right-10 w-60 h-60 bg-[#2563EB]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
         <div className="absolute top-8 left-10 w-48 h-48 bg-[#4B89FF]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
@@ -251,8 +245,6 @@ const Contributions = ({ setTab }) => {
             opacity: Math.max(0.2, 1 - scrollY / 500),
           }}
         >
-          {/* Badge removed */}
-
           <p className="text-[#93C5FD] font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             Other Relevant Contributions To The Energy Sector
           </p>
@@ -323,21 +315,27 @@ const Contributions = ({ setTab }) => {
                     </div>
                   </div>
 
-                  {/* Image Card Column */}
+                  {/* Image Card Column with Zoom */}
                   <div
                     className={`lg:col-span-6 ${
                       mediaFirstOnDesktop ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
-                    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-md overflow-hidden group hover:shadow-xl hover:border-[#3B7BF6] transition-all duration-300">
-                      <div className="h-56 sm:h-64 overflow-hidden relative bg-slate-100">
+                    <div 
+                      className="bg-white rounded-2xl border border-slate-200/80 shadow-md overflow-hidden group hover:shadow-xl hover:border-[#3B7BF6] transition-all duration-300 cursor-pointer"
+                      onClick={() => setZoomedImage(item.image)}
+                    >
+                      <div className="h-56 sm:h-64 overflow-hidden relative bg-slate-100 flex items-center justify-center">
                         <img
                           src={item.image}
                           alt={item.title}
                           loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div className="absolute top-3 right-3 w-8 h-8 bg-slate-900/60 rounded-lg border border-white/20 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                          <Maximize2 size={14} />
+                        </div>
                       </div>
                       <div className="px-4 py-3 bg-slate-50/90 border-t border-slate-100 text-center">
                         <p className="text-xs font-medium text-slate-500">
@@ -397,6 +395,27 @@ const Contributions = ({ setTab }) => {
           </div>
         </Reveal>
       </section>
+
+      {/* --- IMAGE ZOOM MODAL --- */}
+      {zoomedImage && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 sm:p-8 animate-[fadeInUp_0.3s_ease-out]"
+          onClick={() => setZoomedImage(null)}
+        >
+          <button 
+            className="absolute top-6 right-6 text-white hover:text-red-400 bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors cursor-pointer z-10"
+            onClick={() => setZoomedImage(null)}
+          >
+            <X size={32} />
+          </button>
+          <img 
+            src={zoomedImage} 
+            alt="Zoomed View" 
+            className="max-w-full max-h-full object-contain rounded-xl shadow-2xl"
+            onClick={(e) => e.stopPropagation()} 
+          />
+        </div>
+      )}
     </div>
   );
 };
