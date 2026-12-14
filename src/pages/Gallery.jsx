@@ -49,7 +49,7 @@ const DAM_IMAGES = [
   { id: 2, src: '/images/hero-2.jpg', caption: 'Nachred Building  ' },
   { id: 3, src: '/images/hero-3.jpg', caption: 'The DG ECN, Dr. Mustapha Abdullahi at the Centre’s SHP station at the University Dam' },
   { id: 4, src: '/images/hero-4.jpg', caption: 'All NACHRED staff' },
-  { id: 5, src: '/images/hero-5.jpg', caption: 'NACHRED Mini Grid Stations' },
+  { id: 5, src: '/images/hero-5.jpg', caption: 'NACHRED Solar Mini Grid' },
   { id: 6, src: '/images/hero-dam.jpg', caption: 'Dam Water Release' },
   { id: 7, src: '/images/hero-dam1.jpg', caption: 'Dam Infrastructure View' },
   { id: 8, src: '/images/library.jpg', caption: 'NACHRED Library Overview' },

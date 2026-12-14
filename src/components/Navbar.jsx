@@ -105,12 +105,11 @@ const Navbar = () => {
             scrolled ? 'py-2 md:py-3' : 'py-3 md:py-4'
           }`}
         >
-          {/* Logo Area */}
-          <div className="flex items-center gap-4 sm:gap-5 shrink-0 min-w-0">
+          {/* Logo Area - Responsive Sizes */}
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0 min-w-0">
             
-            {/* Logos Container - Using negative margin to pull them tightly together */}
+            {/* Logos Container - Shrinks on small screens */}
             <div className="flex items-center gap-0 shrink-0">
-              {/* ECN Logo - Links to ECN Website, Bigger Size */}
               <a 
                 href="https://energy.gov.ng/" 
                 target="_blank" 
@@ -120,36 +119,48 @@ const Navbar = () => {
                 <img
                   src="/images/ecn-logo.png"
                   alt="Energy Commission of Nigeria Logo"
-                  className="h-16 sm:h-24 w-auto object-contain"
+                  className="h-10 sm:h-16 md:h-20 w-auto object-contain"
                 />
               </a>
 
-              {/* NACHRED Logo - Pulled in with negative margin */}
               <Link 
                 to="/" 
-                className="-ml-5 sm:-ml-8 transition-transform duration-300 hover:scale-105 shrink-0 z-20"
+                className="-ml-2 sm:-ml-5 md:-ml-8 transition-transform duration-300 hover:scale-105 shrink-0 z-20"
               >
                 <img
                   src="/images/nachred-logo.png"
                   alt="NACHRED Logo"
-                  className="h-12 sm:h-16 w-auto object-contain rounded-full border border-slate-100 shadow-sm"
+                  className="h-8 sm:h-12 md:h-16 w-auto object-contain rounded-full border border-slate-100 shadow-sm"
                 />
               </Link>
             </div>
 
-            {/* Text Container */}
+            {/* Text Container - Dynamic based on screen size */}
             <Link to="/" className="flex flex-col min-w-0 group">
-              <span className="text-[11px] sm:text-[13px] font-black text-[#06182c] uppercase leading-[1.15] tracking-normal group-hover:text-[#0284c7] transition-colors">
-                National Centre for Hydropower<br/>Research and Development
-              </span>
-              <p className="text-[9px] sm:text-[10px] font-extrabold text-[#64748b] uppercase tracking-widest mt-1">
-                University of Ilorin Campus
-              </p>
+              {/* Mobile & Tablet View (Visible from sm to md) */}
+              <div className="flex md:hidden flex-col">
+                <span className="text-[12px] sm:text-[14px] font-black text-[#06182c] uppercase leading-tight tracking-wider group-hover:text-[#0284c7] transition-colors">
+                  NACHRED
+                </span>
+                <p className="text-[8px] sm:text-[9px] font-extrabold text-[#64748b] uppercase tracking-widest mt-0.5">
+                  University of Ilorin Campus
+                </p>
+              </div>
+
+              {/* Desktop View (Visible from md and up) */}
+              <div className="hidden md:flex flex-col">
+                <span className="text-[13px] lg:text-[14px] font-black text-[#06182c] uppercase leading-[1.15] tracking-normal group-hover:text-[#0284c7] transition-colors">
+                  National Centre for Hydropower<br/>Research and Development
+                </span>
+                <p className="text-[10px] font-extrabold text-[#64748b] uppercase tracking-widest mt-1">
+                  University of Ilorin Campus
+                </p>
+              </div>
             </Link>
           </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-xs md:text-sm font-extrabold text-[#06182c] uppercase tracking-wider">
+          {/* Desktop Navigation Links (Hidden below lg) */}
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs md:text-sm font-extrabold text-[#06182c] uppercase tracking-wider">
             <Link
               to="/"
               className={`${linkBase} ${
@@ -161,7 +172,7 @@ const Navbar = () => {
               Home
             </Link>
 
-            {/* About Us Dropdown (Click Only - Stable) */}
+            {/* About Us Dropdown */}
             <div className="relative">
               <button
                 type="button"
@@ -206,14 +217,14 @@ const Navbar = () => {
               </div>
             </div>
 
-            {/* News Dropdown (Click Only - Stable) */}
+            {/* News Dropdown (SEPARATED) */}
             <div className="relative">
               <button
                 type="button"
                 aria-expanded={openDropdown === 'news'}
                 onClick={() => toggleDropdown('news')}
                 className={`relative flex items-center gap-1.5 font-extrabold hover:text-[#0284c7] transition-colors py-2 uppercase text-xs md:text-sm tracking-wider cursor-pointer whitespace-nowrap ${
-                  newsModalOpen || isActive('/library/contributions')
+                  newsModalOpen || isActive('/news')
                     ? 'text-[#0284c7] after:content-[""] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-1 after:bg-gradient-to-r after:from-[#0284c7] after:to-cyan-400 after:rounded-full'
                     : ''
                 }`}
@@ -243,11 +254,12 @@ const Navbar = () => {
                   ECN News
                 </button>
 
+                {/* Separated NACHRED News Link */}
                 <Link
-                  to="/library/contributions"
+                  to="/news"
                   onClick={() => setOpenDropdown(null)}
                   className={`px-4 py-2.5 font-bold transition-colors ${
-                    isActive('/library/contributions')
+                    isActive('/news')
                       ? 'bg-sky-50 text-[#0284c7] border-l-2 border-[#0284c7]'
                       : 'text-slate-700 hover:bg-sky-50 hover:text-[#0284c7]'
                   }`}
@@ -257,7 +269,7 @@ const Navbar = () => {
               </div>
             </div>
 
-            {/* Library Dropdown (Click Only - Stable) */}
+            {/* Library Dropdown */}
             <div className="relative">
               <button
                 type="button"
@@ -320,7 +332,7 @@ const Navbar = () => {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden p-2.5 rounded-xl border border-sky-200/80 text-[#06182c] hover:bg-sky-50 hover:text-[#0284c7] hover:border-sky-300 transition-colors cursor-pointer shrink-0"
+            className="lg:hidden p-2 rounded-xl border border-sky-200/80 text-[#06182c] hover:bg-sky-50 hover:text-[#0284c7] hover:border-sky-300 transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -375,14 +387,14 @@ const Navbar = () => {
                 )}
               </div>
 
-              {/* Mobile News Accordion */}
+              {/* Mobile News Accordion (SEPARATED) */}
               <div className="border-t border-slate-100 pt-1 mt-1">
                 <button
                   type="button"
                   onClick={() => toggleDropdown('mobile-news')}
                   className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl uppercase tracking-wider text-xs font-extrabold text-[#06182c] hover:bg-sky-50/60 cursor-pointer"
                 >
-                  <span className={newsModalOpen || isActive('/library/contributions') ? 'text-[#0284c7]' : ''}>
+                  <span className={newsModalOpen || isActive('/news') ? 'text-[#0284c7]' : ''}>
                     News
                   </span>
                   <ChevronDown
@@ -401,10 +413,11 @@ const Navbar = () => {
                     >
                       ECN News
                     </button>
+                    {/* Separated NACHRED News Mobile Link */}
                     <Link
-                      to="/library/contributions"
+                      to="/news"
                       className={`px-3 py-2 rounded-xl text-sm ${
-                        isActive('/library/contributions')
+                        isActive('/news')
                           ? 'bg-sky-50 text-[#0284c7]'
                           : 'text-slate-600 hover:bg-sky-50 hover:text-[#0284c7]'
                       }`}

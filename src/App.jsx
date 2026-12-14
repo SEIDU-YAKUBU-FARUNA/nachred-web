@@ -20,8 +20,9 @@ import Contributions from './pages/Contributions';
 import Gallery from './pages/Gallery';
 
 // Import Other Pages
-import Research from './pages/Research'; // Kept this if you still use it, otherwise you can delete it too
+import Research from './pages/Research'; 
 import Contact from './pages/Contact';
+import News from './pages/News'; // <--- ADDED NEWS IMPORT
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -43,6 +44,9 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/contact" element={<Contact />} />
+            
+            {/* News Route */}
+            <Route path="/news" element={<News />} /> {/* <--- ADDED NEWS ROUTE */}
 
             {/* About Us Dropdown Routes */}
             <Route path="/about/history" element={<History />} />
