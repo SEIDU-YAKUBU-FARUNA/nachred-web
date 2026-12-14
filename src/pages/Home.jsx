@@ -336,7 +336,7 @@ export default function Home({ setTab, news }) {
               onClick={() => handleNavigate('history')}
               className="bg-[#0066CC]/90 hover:bg-[#0052A3] text-white font-semibold px-8 py-4 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#06182c]/40 hover:-translate-y-1 hover:shadow-[#0066CC]/45 active:translate-y-0 cursor-pointer hover:scale-105 animate-ripple inline-flex items-center justify-center border border-sky-200/35"
             >
-              Explore NACHRED Mandate
+              Our  NACHRED Mandate
             </Link>
             <Link
               to="/library/projects"

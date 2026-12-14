@@ -216,16 +216,16 @@ const History = () => {
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   The National Centre for Hydropower Research and Development (NACHRED) was established in{' '}
-                  <strong className="text-slate-900">July 2008</strong> by the Federal Government of Nigeria as a university-based research center hosted at the University of Ilorin (UNILORIN). Its creation took place under the supervision of the Energy Commission of Nigeria (ECN), then led by its Director-General,{' '}
+                  <strong className="text-slate-900">July 2008</strong> by the Federal Government of Nigeria as a university-based research centre hosted at the University of Ilorin (UNILORIN). Its creation took place under the supervision of the Energy Commission of Nigeria (ECN), then led by its Director-General,{' '}
                   <strong className="text-slate-900">Professor Emeritus Abubakar Sani Sambo (2005–2013)</strong>. Activities officially commenced in{' '}
                   <strong className="text-slate-900">December 2008</strong> with the appointment of{' '}
-                  <strong className="text-slate-900">Prof. Bolaji Abdulfatai Sule</strong>, a Professor of Civil Engineering and former Deputy Vice-Chancellor (Management Services) at UNILORIN, as the center&apos;s pioneer Director.
+                  <strong className="text-slate-900">Prof. Bolaji Abdulfatai Sule</strong>, a Professor of Civil Engineering and former Deputy Vice-Chancellor (Management Services) at UNILORIN, as the centre&apos;s pioneer Director.
                 </p>
               </div>
             </div>
 
             <p className="text-sm text-slate-600 leading-relaxed mb-10">
-              The Centre is hosted as a university-based research center and operates under the institutional framework of the Energy Commission of Nigeria (ECN). ECN was established by Act No. 62 of 1979 (reinforced after the 1982 ECOWAS Heads of State declaration in Conakry) to coordinate national energy policies. NACHRED is one of six specialized Energy Research Centres under the ECN with specific Technical/Research roles.
+              The Centre is hosted as a university-based research centre and operates under the institutional framework of the Energy Commission of Nigeria (ECN). ECN was established by Act No. 62 of 1979 (reinforced after the 1982 ECOWAS Heads of State declaration in Conakry) to coordinate national energy policies. NACHRED is one of six specialized Energy Research Centres under the ECN with specific Technical/Research roles.
             </p>
 
             {/* Core Mandates 2-Column Grid */}

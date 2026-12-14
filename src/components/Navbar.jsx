@@ -153,7 +153,7 @@ const Navbar = () => {
                   National Centre for Hydropower<br/>Research and Development
                 </span>
                 <p className="text-[10px] font-extrabold text-[#64748b] uppercase tracking-widest mt-1">
-                  University of Ilorin Campus
+                  University of Ilorin 
                 </p>
               </div>
             </Link>
