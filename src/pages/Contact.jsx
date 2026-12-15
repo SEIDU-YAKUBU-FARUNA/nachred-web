@@ -47,6 +47,8 @@ function Reveal({ children, delay = 0, className = '', as: Tag = 'div' }) {
 const Contact = ({ setTab }) => {
   const [scrollY, setScrollY] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -64,17 +66,56 @@ const Contact = ({ setTab }) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (submitted) setSubmitted(false);
+    if (error) setError(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: '',
-    });
+    setSubmitting(true);
+    setError(null);
+
+    const payload = new FormData();
+    payload.append('name', formData.name);
+    payload.append('email', formData.email);
+    payload.append('subject', formData.subject);
+    payload.append('message', formData.message);
+    payload.append('_cc', 'director.nachred@energy.gov.ng');
+    payload.append('_subject', `New NACHRED Inquiry: ${formData.subject}`);
+
+    try {
+      const response = await fetch(
+        'https://formsubmit.co/ajax/director.nachred@unilorin.edu.ng',
+        {
+          method: 'POST',
+          body: payload,
+          headers: {
+            Accept: 'application/json',
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (response.ok && (result.success === 'true' || result.success === true)) {
+        setSubmitted(true);
+        setFormData({
+          name: '',
+          email: '',
+          subject: '',
+          message: '',
+        });
+      } else {
+        setError(
+          result.message ||
+            'Your message could not be delivered. Please check your email activation or try again.'
+        );
+      }
+    } catch (err) {
+      console.error('Form submission error:', err);
+      setError('Network error. Please check your internet connection and try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleNavigate = (tabName) => {
@@ -142,7 +183,7 @@ const Contact = ({ setTab }) => {
         }
       `}</style>
 
-      {/* ============= 1. HERO BANNER (Consistent Design System) ============= */}
+      {/* ============= 1. HERO BANNER ============= */}
       <section className="relative text-white py-20 px-4 text-center overflow-hidden bg-[#0B1120]">
         <div
           className="absolute inset-0 bg-cover bg-center z-0 opacity-90"
@@ -153,7 +194,6 @@ const Contact = ({ setTab }) => {
           }}
         />
 
-        {/* Consistent 135deg Dark Slate/Midnight Gradient */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
@@ -162,7 +202,6 @@ const Contact = ({ setTab }) => {
           }}
         />
 
-        {/* Ambient Glows matched to #3B7BF6 / #2563EB / #4B89FF */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#3B7BF6]/15 rounded-full blur-3xl z-10 pointer-events-none animate-pulse-glow"></div>
         <div className="absolute bottom-4 right-10 w-60 h-60 bg-[#2563EB]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float-slow"></div>
         <div className="absolute top-8 left-10 w-48 h-48 bg-[#4B89FF]/15 rounded-full blur-3xl z-10 pointer-events-none animate-float"></div>
@@ -174,8 +213,6 @@ const Contact = ({ setTab }) => {
             opacity: Math.max(0.2, 1 - scrollY / 500),
           }}
         >
-          {/* Badge removed */}
-
           <p className="text-[#93C5FD] font-bold uppercase tracking-[0.18em] text-[11px] md:text-xs mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)] animate-[fadeInUp_0.8s_ease-out_0.1s_both]">
             Get In Touch With NACHRED
           </p>
@@ -272,7 +309,7 @@ const Contact = ({ setTab }) => {
                         Email
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-700 font-semibold mt-0.5 break-all">
-                        director.nachred@energy.gov.ng 
+                        director.nachred@energy.gov.ng
                       </p>
                       <p className="text-xs sm:text-sm text-slate-700 font-semibold mt-0.5 break-all">
                         director.nachred@unilorin.edu.ng
@@ -306,13 +343,32 @@ const Contact = ({ setTab }) => {
                 </div>
 
                 {submitted && (
-                  <div className="mb-5 p-4 rounded-xl bg-[#3B7BF6]/5 border border-[#3B7BF6]/20 text-[#3B7BF6] flex items-center gap-3 text-sm font-medium">
-                    <CheckCircle2 size={19} className="text-[#4B89FF] shrink-0" />
-                    <span>Thank you! Your message has been prepared for the NACHRED secretariat.</span>
+                  <div className="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center gap-3 text-sm font-medium">
+                    <CheckCircle2 size={19} className="text-emerald-500 shrink-0" />
+                    <span>Thank you! Your message has been sent successfully to the NACHRED secretariat.</span>
                   </div>
                 )}
 
-                <form id="nachred-contact-form" onSubmit={handleSubmit} className="space-y-4">
+                {error && (
+                  <div className="mb-5 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center gap-3 text-sm font-medium">
+                    <span className="font-bold shrink-0">⚠</span>
+                    <span>{error}</span>
+                  </div>
+                )}
+
+                <form
+                  id="nachred-contact-form"
+                  action="https://formsubmit.co/director.nachred@unilorin.edu.ng"
+                  method="POST"
+                  onSubmit={handleSubmit}
+                  className="space-y-4"
+                >
+                  {/* FormSubmit hidden settings */}
+                  <input type="hidden" name="_cc" value="director.nachred@energy.gov.ng" />
+                  <input type="hidden" name="_subject" value="New NACHRED Website Inquiry" />
+                  <input type="hidden" name="_template" value="table" />
+                  <input type="hidden" name="_captcha" value="false" />
+
                   <div>
                     <label
                       htmlFor="name"
@@ -396,9 +452,10 @@ const Contact = ({ setTab }) => {
                 <button
                   type="submit"
                   form="nachred-contact-form"
-                  className="w-full bg-[#3B7BF6] hover:bg-[#2563EB] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-md shadow-[#3B7BF6]/20 hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
+                  disabled={submitting}
+                  className="w-full bg-[#3B7BF6] hover:bg-[#2563EB] disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition-all duration-300 shadow-md shadow-[#3B7BF6]/20 hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Send Message</span>
+                  <span>{submitting ? 'Sending...' : 'Send Message'}</span>
                   <Send size={14} />
                 </button>
               </div>
@@ -417,7 +474,6 @@ const Contact = ({ setTab }) => {
                 'radial-gradient(circle at 50% 15%, rgba(59, 123, 246, 0.35), transparent 60%), linear-gradient(135deg, #0B1120 0%, #0f172a 55%, #1e293b 100%)',
             }}
           >
-            {/* Subtle decorative rings */}
             <div className="hidden sm:block absolute -top-10 -left-10 w-36 h-36 rounded-full border border-[#3B7BF6]/15 pointer-events-none"></div>
             <div className="hidden sm:block absolute -bottom-12 -right-12 w-44 h-44 rounded-full border border-[#3B7BF6]/15 pointer-events-none"></div>
 
