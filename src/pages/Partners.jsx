@@ -58,41 +58,41 @@ const Partners = ({ setTab }) => {
     }
   };
 
-  // Updated Sister ECN Centres with logos
+  // Updated Sister ECN Centres with official links
   const ecnCentres = [
     {
       name: 'National Centre for Energy and Environment, University of Benin',
       short: 'NCEE • UNIBEN',
       category: 'ECN Energy Research Centre',
-      url: 'https://ncee.org.ng/',
+      url: 'https://ncee.energy.gov.ng',
       logo: '/images/ncee-logo.png',
     },
     {
       name: 'Sokoto Energy Research Centre',
       short: 'SERC',
       category: 'ECN Energy Research Centre',
-      url: 'https://serc.energy.gov.ng/pages/about/about-serc.html',
+      url: 'https://serc.energy.gov.ng',
       logo: '/images/serc.png',
     },
     {
       name: 'National Centre for Energy Efficiency and Conservation, University of Lagos',
       short: 'NCEEC • UNILAG',
       category: 'ECN Energy Research Centre',
-      url: 'https://nceec-gov-ng.webflow.io/',
+      url: 'https://nceec.energy.gov.ng',
       logo: '/images/NCEEC.png',
     },
     {
       name: 'National Centre for Energy Research and Development, University of Nigeria, Nsukka',
       short: 'NCERD • UNN',
       category: 'ECN Energy Research Centre',
-      url: 'https://energyresearch.unn.edu.ng/',
+      url: 'https://ncеrd.energy.gov.ng',
       logo: '/images/NCERD.png',
     },
     {
       name: 'National Centre for Petroleum Research and Development, ATBU, Bauchi',
       short: 'NCPRD • ATBU',
       category: 'ECN Energy Research Centre',
-      url: 'https://atbu.edu.ng/directorates-and-centers/',
+      url: 'https://ncprd.energy.gov.ng',
       logo: '/images/logo-atbu.png',
     },
   ];
