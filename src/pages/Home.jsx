@@ -134,11 +134,11 @@ export default function Home({ setTab, news }) {
     { name: 'LNRBDA', subtitle: 'Lower Niger Basin Authority', badge: 'LNRBDA', logo: '/images/LNRBDA.png', url: 'http://www.lnrbda.gov.ng/' },
     { name: 'N-HYPPADEC', subtitle: 'Hydro Power Areas Dev. Comm.', badge: 'HYP', logo: '/images/HYPPADEC.png', url: 'https://www.nhyppadec.gov.ng/' },
     { name: 'UNIDO', subtitle: 'UN Industrial Dev. Org.', badge: 'UNIDO', logo: '/images/UNIDO.png', url: 'https://www.unido.org/sub-sites/unido-worldwide/africa/offices/nigeria' },
-    { name: 'NCEE', subtitle: 'Centre for Energy & Environment', badge: 'NCEE', logo: '/images/ncee-logo.png', url: 'https://ncee.energy.gov.ng' },
-    { name: 'SERC', subtitle: 'Sokoto Energy Research Centre', badge: 'SERC', logo: '/images/serc.png', url: 'https://serc.energy.gov.ng' },
-    { name: 'NCEEC', subtitle: 'Energy Efficiency & Conservation', badge: 'NCEEC', logo: '/images/NCEEC.png', url: 'https://nceec.energy.gov.ng' },
-    { name: 'NCERD', subtitle: 'Energy Research & Dev. (UNN)', badge: 'NCERD', logo: '/images/NCERD.png', url: 'https://ncеrd.energy.gov.ng' },
-    { name: 'NCPRD', subtitle: 'Petroleum Research & Dev. (ATBU)', badge: 'NCPRD', logo: '/images/logo-atbu.png', url: 'https://ncprd.energy.gov.ng' },
+    { name: 'NCEE', subtitle: 'Centre for Energy & Environment', badge: 'NCEE', logo: '/images/ncee-logo.png', url: 'https://ncee.energy.gov.ng/' },
+    { name: 'SERC', subtitle: 'Sokoto Energy Research Centre', badge: 'SERC', logo: '/images/serc.png', url: 'https://serc.energy.gov.ng/' },
+    { name: 'NCEEC', subtitle: 'Energy Efficiency & Conservation', badge: 'NCEEC', logo: '/images/NCEEC.png', url: 'https://nceec.energy.gov.ng/' },
+    { name: 'NCERD', subtitle: 'Energy Research & Dev. (UNN)', badge: 'NCERD', logo: '/images/NCERD.png', url: 'https://ncerd.energy.gov.ng/' },
+    { name: 'NCPRD', subtitle: 'Petroleum Research & Dev. (ATBU)', badge: 'NCPRD', logo: '/images/logo-atbu.png', url: 'https://ncprd.energy.gov.ng/' },
     { name: 'NHPA', subtitle: 'Nigeria Hydropower Assoc.', badge: 'NHPA', logo: null, url: 'https://nhpa.org.ng/' },
   ];
 

@@ -272,10 +272,10 @@ const Contact = ({ setTab }) => {
                         Email
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-700 font-semibold mt-0.5 break-all">
-                        director.nachred@unilorin.edu.ng
+                        director.nachred@energy.gov.ng 
                       </p>
                       <p className="text-xs sm:text-sm text-slate-700 font-semibold mt-0.5 break-all">
-                        nachredilorin@gmail.com
+                        director.nachred@unilorin.edu.ng
                       </p>
                     </div>
                   </div>

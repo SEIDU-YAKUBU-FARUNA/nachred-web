@@ -89,10 +89,10 @@ const Management = () => {
   };
 
   const nachredStaffGrid = [
-    { name: 'Qosum Tokunbo JIMOH', role: 'Head of General Services', image: '/images/staff-2.jpg' },
+    { name: 'Qosum Tokunbo JIMOH', role: 'Deputy Director / Head of General Services', image: '/images/staff-2.jpg' },
     { name: 'ZUBAIR SULEIMAN KAYODE', role: 'Finance Officer / Finance and Accounts', image: '/images/staff-3.jpg' },
     { name: 'Engr. Dr LADOKUN, Laniyi L', role: 'Deputy Director/Head of Research and Training', image: '/images/staff-4.jpg' },
-    { name: 'Abdulrasaq Apalando MOHAMMED', role: 'Deputy Director and Head of Administration (Human Resources)', image: '/images/staff-5.jpg' },
+    { name: 'Folayan Stella Olatoun', role: 'Deputy Director and Head of Administration (Human Resources)', image: '/images/staff-5.jpg' },
      { name: 'Engr. Dr. Balogun Abass', role: 'Head of Procurement', image: '/images/staff-6.jpg' },
   ];
 

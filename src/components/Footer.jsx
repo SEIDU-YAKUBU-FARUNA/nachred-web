@@ -104,12 +104,16 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail size={15} className="text-sky-400 shrink-0" />
-                <span className="break-all">director.nachred@unilorin.edu.ng</span>
+                <span className="break-all">director.nachred@unilorin.edu.ng </span>
+              </div>
+                <div className="flex items-center gap-2.5">
+                <Mail size={15} className="text-sky-400 shrink-0" />
+                <span className="break-all"> director.nachred@energy.gov.ng </span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Globe size={15} className="text-sky-400 shrink-0" />
-                <a href="https://nachred.unilorin.edu.ng/" target="_blank" rel="noopener noreferrer" className="hover:text-sky-300 transition-colors">
-                  nachred.unilorin.edu.ng
+                <a href="https://nachred.energy.gov.ng/" target="_blank" rel="noopener noreferrer" className="hover:text-sky-300 transition-colors">
+                    nachred.energy.gov.ng
                 </a>
               </div>
             </div>
